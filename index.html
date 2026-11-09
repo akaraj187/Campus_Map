@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KLE Tech - Campus Map</title>
+    <!-- Leaflet Base CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Leaflet Routing Machine CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+    <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+    
+    <style>
+        body { margin: 0; padding: 0; font-family: sans-serif; }
+        #map { height: 100vh; width: 100vw; }
+        
+        /* Hide default text search */
+        .leaflet-routing-geocoders { display: none !important; }
+        
+        /* Custom dropdown panel styling */
+        #custom-routing-panel {
+            position: absolute;
+            top: 15px;
+            left: 50px;
+            z-index: 1000;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 300px;
+        }
+        
+        select, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        
+        button {
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Dropdown UI Panel (Empty to start, filled by JS) -->
+    <div id="custom-routing-panel">
+        <h3>Campus Navigation</h3>
+        <label>Source:</label>
+        <select id="sourceSelect">
+            <option value="">-- Select Source --</option>
+        </select>
+        
+        <label>Destination:</label>
+        <select id="destSelect">
+            <option value="">-- Select Destination --</option>
+        </select>
+        
+        <button onclick="calculateRoute()">Get Directions</button>
+    </div>
+
+    <div id="map"></div>
+
+    <script>
+        const map = L.map('map').setView([15.3689, 75.1214], 17);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        let routingControl = L.Routing.control({
+            waypoints: [], 
+            routeWhileDragging: true,
+            lineOptions: { styles: [{color: 'red', opacity: 0.8, weight: 6}] }
+        }).addTo(map);
+
+        // Fetch API and Auto-Populate Dropdowns
+        fetch('http://localhost:5000/api/map')
+            .then(response => response.json())
+            .then(data => {
+                let namedLocations = [];
+
+                L.geoJSON(data, {
+                    style: function (feature) {
+                        if (feature.properties.highway) return { color: '#e67e22', weight: 3 }; 
+                        if (feature.properties.building) return { color: '#2980b9', fillColor: '#3498db', fillOpacity: 0.7 };
+                    },
+                    onEachFeature: function (feature, layer) {
+                        if (feature.properties.name) {
+                            layer.bindPopup("<b>" + feature.properties.name + "</b>");
+                            
+                            // Dynamically find the center coordinate of every building/location
+                            let latlng;
+                            if (layer.getBounds) {
+                                latlng = layer.getBounds().getCenter(); // Center of a building polygon
+                            } else if (layer.getLatLng) {
+                                latlng = layer.getLatLng(); // Exact point (like a fountain)
+                            }
+
+                            if (latlng) {
+                                namedLocations.push({
+                                    name: feature.properties.name,
+                                    lat: latlng.lat,
+                                    lng: latlng.lng
+                                });
+                            }
+                        }
+                    }
+                }).addTo(map);
+
+                // Sort the extracted locations alphabetically
+                namedLocations.sort((a, b) => a.name.localeCompare(b.name));
+
+                // Grab the HTML dropdowns
+                const sourceSelect = document.getElementById('sourceSelect');
+                const destSelect = document.getElementById('destSelect');
+
+                // Loop through all found locations and add them to the dropdowns
+                namedLocations.forEach(loc => {
+                    // Prevent duplicate names (like long roads split into multiple lines)
+                    if (!Array.from(sourceSelect.options).some(opt => opt.text === loc.name)) {
+                        sourceSelect.add(new Option(loc.name, `${loc.lat},${loc.lng}`));
+                        destSelect.add(new Option(loc.name, `${loc.lat},${loc.lng}`));
+                    }
+                });
+            })
+            .catch(err => console.error("Error loading map API:", err));
+
+        // Route Calculation Function
+        function calculateRoute() {
+            var sourceVal = document.getElementById('sourceSelect').value;
+            var destVal = document.getElementById('destSelect').value;
+            
+            if (!sourceVal || !destVal) {
+                alert("Please select both a source and a destination!");
+                return;
+            }
+
+            var sourceCoords = sourceVal.split(',');
+            var destCoords = destVal.split(',');
+            
+            var sourceLatLng = L.latLng(parseFloat(sourceCoords[0]), parseFloat(sourceCoords[1]));
+            var destLatLng = L.latLng(parseFloat(destCoords[0]), parseFloat(destCoords[1]));
+            
+            routingControl.setWaypoints([sourceLatLng, destLatLng]);
+        }
+    </script>
+</body>
+</html>
