@@ -127,10 +127,66 @@
 
     <script>
         const kleData = {
-            "C-LITE": { type: "academic", height: 18, dept: "Computer Science & Engineering", students: 1180, faculty: 62, hod: "Dr. Meenakshi Kulkarni", labs: ["Algorithms Lab", "Cloud & DevOps Lab", "Cyber Security Lab", "Project Studio"] },
+            "C-LITE": {
+                type: "academic", height: 18, dept: "Computer Science & Engineering", students: 1180, faculty: 62, hod: "Dr. Meenakshi Kulkarni", labs: ["Algorithms Lab", "Cloud & DevOps Lab", "Cyber Security Lab", "Project Studio"],
+                floors: [
+                    {
+                        level: "Level 1",
+                        rooms: [
+                            { name: "C-LITE 101", capacity: 60, status: "Available" },
+                            { name: "C-LITE 102", capacity: 60, status: "In Session" },
+                            { name: "C-LITE 103", capacity: 40, status: "Available" }
+                        ]
+                    },
+                    {
+                        level: "Level 2",
+                        rooms: [
+                            { name: "C-LITE 201", capacity: 60, status: "In Session" },
+                            { name: "C-LITE 202", capacity: 60, status: "Available" },
+                            { name: "C-LITE 203", capacity: 40, status: "Available" }
+                        ]
+                    },
+                    {
+                        level: "Level 3",
+                        rooms: [
+                            { name: "C-LITE 301", capacity: 50, status: "Available" },
+                            { name: "C-LITE 302", capacity: 50, status: "In Session" },
+                            { name: "C-LITE 303", capacity: 40, status: "Available" }
+                        ]
+                    }
+                ]
+            },
             "Main Building": { type: "academic", height: 15, dept: "Data Science & AI", students: 420, faculty: 24, hod: "Dr. Anand Deshpande", labs: ["GPU Compute Lab", "Applied ML Lab", "Visual Analytics Studio"] },
             "Main Building 2 (Admin Section)": { type: "academic", height: 15, dept: "Electrical, Electronics & Administration", students: 1400, faculty: 82, hod: "Dr. Suresh Hebbar / Dr. Rajashekar Patil", labs: ["VLSI Design Lab", "Smart Grid Lab", "Embedded Systems Lab"] },
-            "School of Mechanical Engineering": { type: "academic", height: 15, dept: "Mechanical & Automation", students: 1030, faculty: 63, hod: "Dr. Vinayak Joshi / Dr. Kavita Rao", labs: ["Thermal Lab", "Robotics Lab", "CNC & Manufacturing Lab", "Mechatronics Lab"] },
+            "School of Mechanical Engineering": {
+                type: "academic", height: 15, dept: "Mechanical & Automation", students: 1030, faculty: 63, hod: "Dr. Vinayak Joshi / Dr. Kavita Rao", labs: ["Thermal Lab", "Robotics Lab", "CNC & Manufacturing Lab", "Mechatronics Lab"],
+                floors: [
+                    {
+                        level: "Level 1",
+                        rooms: [
+                            { name: "Mechanical 101", capacity: 60, status: "In Session" },
+                            { name: "Mechanical 102", capacity: 60, status: "Available" },
+                            { name: "Thermal Lab", capacity: 40, status: "Available" }
+                        ]
+                    },
+                    {
+                        level: "Level 2",
+                        rooms: [
+                            { name: "Mechanical 201", capacity: 60, status: "Available" },
+                            { name: "Mechanical 202", capacity: 60, status: "In Session" },
+                            { name: "Robotics Lab", capacity: 40, status: "In Session" }
+                        ]
+                    },
+                    {
+                        level: "Level 3",
+                        rooms: [
+                            { name: "Mechanical 301", capacity: 50, status: "Available" },
+                            { name: "Mechanical 302", capacity: 50, status: "Available" },
+                            { name: "Mechatronics Lab", capacity: 40, status: "In Session" }
+                        ]
+                    }
+                ]
+            },
             "School of Civil Engineering": { type: "academic", height: 12, dept: "Civil Engineering", students: 480, faculty: 30, hod: "Dr. Shridhar Kulkarni", labs: ["Structures Lab", "Geotechnical Lab", "Transportation Lab"] },
             "Department of Biotechnology": { type: "academic", height: 12, dept: "Biotech & Chemical Eng", students: 450, faculty: 30, hod: "Dr. Asha Mirji / Dr. Prakash Naik", labs: ["Bioprocess Lab", "Unit Operations Lab", "Molecular Biology Lab"] },
             "School of Architecture": { type: "academic", height: 12, dept: "Architecture", students: 300, faculty: 20, hod: "Dr. T.V. Kiran Kumar", labs: ["Design Studio", "Model Making Lab", "CAD Lab"] },
@@ -140,11 +196,8 @@
             "The Hub": { type: "facility", height: 6, desc: "Main campus food court (formerly KLE Tech Canteen) with diverse food counters.", hours: "07:30 - 21:00" },
             "BVB Gymkhana": { type: "facility", height: 8, desc: "Strength and cardio floor with certified instructors.", hours: "06:00 - 21:00" },
             "Cricket Ground": { type: "facility", height: 0.1, desc: "Cricket and football ground located next to the BVB Gymkhana.", hours: "06:00 - 19:00" },
-            
-            // --- ADDED AMPHITHEATER AND TIGHTENED MECH CIRCLE ---
             "Amphitheater": { type: "facility", height: 1.5, desc: "Open-air venue for student gatherings, club activities, and events.", hours: "24 Hours" },
             "Mech Circle": { type: "facility", height: 0.1, desc: "Prominent traffic circle/roundabout located next to the Amphitheater and Mechanical building.", hours: "24 Hours" },
-            
             "Campus Health Centre": { type: "facility", height: 5, desc: "Resident medical officer, first aid, and campus ambulance on call.", hours: "08:00 - 20:00" },
             "Print & Repro Centre": { type: "facility", height: 5, desc: "Colour printing, plotting and binding next to the central library.", hours: "09:00 - 20:00" },
             "Indoor Sports Arena": { type: "facility", height: 10, desc: "Indoor badminton, table tennis, and basketball courts.", hours: "06:00 - 20:00" }
@@ -190,6 +243,26 @@
             if (!data) return `<h4 style="margin:0 0 5px 0; color:#0f172a; font-size:15px;">${name}</h4><p style="font-size:11px; color:#64748b; margin:0;">Standard Campus Facility</p>`;
             
             if (data.type === "academic") {
+                let floorsHtml = '';
+                if (data.floors && data.floors.length > 0) {
+                    floorsHtml += `<div style="margin-top: 10px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 8px;">
+                        <p style="margin: 0 0 6px 0; font-size: 11px; color: #1d4ed8; font-weight: bold;">🏢 Indoor Rooms & Availability</p>`;
+                        
+                    data.floors.forEach(floor => {
+                        floorsHtml += `<div style="margin-bottom: 6px; font-size: 11px;">
+                            <span style="color: #64748b; font-weight: bold;">${floor.level}:</span><div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px;">`;
+                            
+                        floor.rooms.forEach(room => {
+                            let statusColor = room.status === "Available" ? "#10b981" : "#ef4444";
+                            let bgStatus = room.status === "Available" ? "rgba(16, 185, 129, 0.1)" : "rgba(239, 68, 68, 0.1)";
+                            floorsHtml += `<span style="background: ${bgStatus}; color: ${statusColor}; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; border: 1px solid ${statusColor}40;" title="Capacity: ${room.capacity}">${room.name} (${room.status})</span>`;
+                        });
+                        
+                        floorsHtml += `</div></div>`;
+                    });
+                    floorsHtml += `</div>`;
+                }
+
                 return `
                     <h4 style="margin: 0 0 5px 0; color: #0f172a; font-size: 15px;">${name}</h4>
                     <p style="margin: 0 0 10px 0; font-size: 12px; color: #1d4ed8; font-weight: bold;">${data.dept}</p>
@@ -197,6 +270,7 @@
                         <p style="margin: 0 0 4px 0; font-size: 11px; color: #334155;"><b>👨‍🎓 Students:</b> ${data.students} &nbsp;|&nbsp; <b>👨‍🏫 Faculty:</b> ${data.faculty}</p>
                         <p style="margin: 4px 0; font-size: 11px; color: #334155;"><b>👤 HOD:</b> ${data.hod}</p>
                         <p style="margin: 6px 0 0 0; font-size: 11px; color: #334155;"><b>🔬 Key Labs:</b><br/>${data.labs.join(', ')}</p>
+                        ${floorsHtml}
                     </div>
                 `;
             } else if (data.type === "hostel") {
@@ -239,14 +313,8 @@
             if (name.includes("electrical") || name.includes("electronics") || name.includes("ece") || name.includes("eee")) return kleData["Main Building 2 (Admin Section)"];
             if (name.includes("gym")) return kleData["BVB Gymkhana"];
             if (name.includes("ground") || name.includes("cricket")) return kleData["Cricket Ground"];
-            
-            // Explicitly added the Amphitheater
             if (name.includes("amphitheater") || name.includes("amphitheatre")) return kleData["Amphitheater"];
-            
-            // Removed the generic "circle" match. It now only triggers if OSM explicitly calls it "mech circle" or "amphi circle".
-            // If the OSM name for the circle is missing entirely in your JSON file, you will need to add `"name": "Mech Circle"` to its properties in `campus_data.json`.
             if (name === "mech circle" || name.includes("mech circle") || name.includes("amphi circle")) return kleData["Mech Circle"];
-            
             if (name.includes("library")) return kleData["Central Library"];
             if (name.includes("boys hostel") || name.includes("leva junior")) return kleData["BVB Junior Boys Hostel"];
             if (name.includes("girls hostel")) return kleData["KLE Girls Hostel"];
