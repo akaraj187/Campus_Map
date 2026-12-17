@@ -1,0 +1,2038 @@
+{
+  "C-LITE": {
+    "id": "c-lite",
+    "name": "C-LITE",
+    "aliases": [
+      "c-lite",
+      "clite",
+      "clite circle",
+      "clite/lhc road"
+    ],
+    "type": "academic",
+    "height": 18,
+    "dept": "Computer Science & Engineering",
+    "students": 1180,
+    "faculty": 62,
+    "hod": "Dr. Meenakshi Kulkarni",
+    "labs": [
+      "Algorithms Lab",
+      "Cloud & DevOps Lab",
+      "Cyber Security Lab",
+      "Project Studio"
+    ],
+    "floors": [
+      {
+        "level": "Level 1",
+        "level_code": "1",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Ground Floor Foyer & Main Reception - Main Entrance",
+            "panorama": "/static/streetview/c-lite/level1/entrance.jpg",
+            "hotSpots": [
+              {
+                "pitch": -5,
+                "yaw": 0,
+                "type": "scene",
+                "text": "Step into Main Corridor \u2192",
+                "sceneId": "corridor"
+              }
+            ]
+          },
+          "corridor": {
+            "title": "Level 1 Tech Corridor",
+            "panorama": "/static/streetview/c-lite/level1/corridor.jpg",
+            "hotSpots": [
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Back to Foyer",
+                "sceneId": "entrance"
+              },
+              {
+                "pitch": -4,
+                "yaw": 60,
+                "type": "scene",
+                "text": "Enter Algorithms Lab \u2192",
+                "sceneId": "algo_lab"
+              },
+              {
+                "pitch": -4,
+                "yaw": -60,
+                "type": "scene",
+                "text": "Enter Classroom 101 \u2192",
+                "sceneId": "room101"
+              }
+            ]
+          },
+          "algo_lab": {
+            "title": "Algorithms & Systems Lab",
+            "panorama": "/static/streetview/c-lite/level1/algo_lab.jpg",
+            "hotSpots": [
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Exit to Corridor",
+                "sceneId": "corridor"
+              }
+            ]
+          },
+          "room101": {
+            "title": "Smart Classroom 101",
+            "panorama": "/static/streetview/c-lite/level1/room101.jpg",
+            "hotSpots": [
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Exit to Corridor",
+                "sceneId": "corridor"
+              }
+            ]
+          }
+        },
+        "rooms": [
+          {
+            "name": "C-LITE 101",
+            "capacity": 60,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "C-LITE 102",
+            "capacity": 60,
+            "status": "In Session",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "C-LITE 103",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Algorithms & Systems Lab",
+            "capacity": 45,
+            "status": "In Session",
+            "sceneId": "entrance"
+          }
+        ]
+      },
+      {
+        "level": "Level 2",
+        "level_code": "2",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 2 Cloud & Cyber Concourse - Main Entrance",
+            "panorama": "/static/streetview/c-lite/level2/entrance.jpg",
+            "hotSpots": [
+              {
+                "pitch": -5,
+                "yaw": 0,
+                "type": "scene",
+                "text": "Step into Level 2 Concourse \u2192",
+                "sceneId": "corridor"
+              }
+            ]
+          },
+          "corridor": {
+            "title": "Level 2 Cloud & Cyber Concourse",
+            "panorama": "/static/streetview/c-lite/level2/corridor.jpg",
+            "hotSpots": [
+              {
+                "pitch": -5,
+                "yaw": 50,
+                "type": "scene",
+                "text": "Enter Cyber Security Lab \u2192",
+                "sceneId": "cyber_lab"
+              },
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Back to Level 2 Entrance",
+                "sceneId": "entrance"
+              }
+            ]
+          },
+          "cyber_lab": {
+            "title": "Cyber Security Research Center",
+            "panorama": "/static/streetview/c-lite/level2/cyber_lab.jpg",
+            "hotSpots": [
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Exit to Concourse",
+                "sceneId": "corridor"
+              }
+            ]
+          }
+        },
+        "rooms": [
+          {
+            "name": "C-LITE 201",
+            "capacity": 60,
+            "status": "In Session",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "C-LITE 202",
+            "capacity": 60,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Cyber Security Research Center",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "DevOps Studio",
+            "capacity": 35,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      },
+      {
+        "level": "Level 3",
+        "level_code": "3",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 3 Innovation Studio Hall - Main Entrance",
+            "panorama": "/static/streetview/c-lite/level3/entrance.jpg",
+            "hotSpots": [
+              {
+                "pitch": -5,
+                "yaw": 0,
+                "type": "scene",
+                "text": "Step into Innovation Hall \u2192",
+                "sceneId": "corridor"
+              }
+            ]
+          },
+          "corridor": {
+            "title": "Level 3 Innovation Studio Hall",
+            "panorama": "/static/streetview/c-lite/level3/corridor.jpg",
+            "hotSpots": [
+              {
+                "pitch": -5,
+                "yaw": 40,
+                "type": "scene",
+                "text": "Enter Project Studio \u2192",
+                "sceneId": "project_studio"
+              },
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Back to Level 3 Entrance",
+                "sceneId": "entrance"
+              }
+            ]
+          },
+          "project_studio": {
+            "title": "Capstone Project Studio",
+            "panorama": "/static/streetview/c-lite/level3/project_studio.jpg",
+            "hotSpots": [
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Exit to Hall",
+                "sceneId": "corridor"
+              }
+            ]
+          }
+        },
+        "rooms": [
+          {
+            "name": "C-LITE 301",
+            "capacity": 50,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "C-LITE 302",
+            "capacity": 50,
+            "status": "In Session",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Capstone Project Studio",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "AI Visual Lab",
+            "capacity": 30,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "School of Mechanical Engineering": {
+    "id": "mech",
+    "name": "School of Mechanical Engineering",
+    "aliases": [
+      "school of mechanical engineering",
+      "mech",
+      "robotics",
+      "robotics and mechanical building road"
+    ],
+    "type": "academic",
+    "height": 15,
+    "dept": "Mechanical & Automation",
+    "students": 1030,
+    "faculty": 63,
+    "hod": "Dr. Vinayak Joshi / Dr. Kavita Rao",
+    "labs": [
+      "Thermal Lab",
+      "Robotics Lab",
+      "CNC & Manufacturing Lab",
+      "Mechatronics Lab"
+    ],
+    "floors": [
+      {
+        "level": "Level 1",
+        "level_code": "1",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Ground Floor Main Workshop Foyer - Main Entrance",
+            "panorama": "/static/streetview/mech/level1/entrance.jpg",
+            "hotSpots": [
+              {
+                "pitch": -5,
+                "yaw": 0,
+                "type": "scene",
+                "text": "Walk into Workshop Corridor \u2192",
+                "sceneId": "workshop"
+              }
+            ]
+          },
+          "thermal_lab": {
+            "title": "Thermal & IC Engines Lab",
+            "panorama": "/static/streetview/mech/level1/thermal_lab.jpg",
+            "hotSpots": [
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Back to Workshop Corridor",
+                "sceneId": "workshop"
+              }
+            ]
+          },
+          "workshop": {
+            "title": "Level 1 Workshop Corridor",
+            "panorama": "/static/streetview/mech/level1/workshop_corridor.jpg",
+            "hotSpots": [
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Back to Main Entrance",
+                "sceneId": "entrance"
+              },
+              {
+                "pitch": -5,
+                "yaw": 50,
+                "type": "scene",
+                "text": "Enter Thermal & IC Engines Lab \u2192",
+                "sceneId": "thermal_lab"
+              }
+            ]
+          }
+        },
+        "rooms": [
+          {
+            "name": "Mechanical 101",
+            "capacity": 60,
+            "status": "In Session",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Mechanical 102",
+            "capacity": 60,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Thermal & IC Engines Lab",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "CNC Machining Bay",
+            "capacity": 30,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      },
+      {
+        "level": "Level 2",
+        "level_code": "2",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 2 Automation & Robotics Concourse - Main Entrance",
+            "panorama": "/static/streetview/mech/level2/entrance.jpg",
+            "hotSpots": [
+              {
+                "pitch": -5,
+                "yaw": 0,
+                "type": "scene",
+                "text": "Step into Robotics Wing \u2192",
+                "sceneId": "corridor"
+              }
+            ]
+          },
+          "corridor": {
+            "title": "Level 2 Automation & Robotics Wing",
+            "panorama": "/static/streetview/mech/level2/robotics_corridor.jpg",
+            "hotSpots": [
+              {
+                "pitch": -5,
+                "yaw": 60,
+                "type": "scene",
+                "text": "Enter Robotics Center \u2192",
+                "sceneId": "robotics_lab"
+              },
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Back to Level 2 Entrance",
+                "sceneId": "entrance"
+              }
+            ]
+          },
+          "robotics_lab": {
+            "title": "Industrial Robotics Lab",
+            "panorama": "/static/streetview/mech/level2/robotics_lab.jpg",
+            "hotSpots": [
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Back to Wing",
+                "sceneId": "corridor"
+              }
+            ]
+          }
+        },
+        "rooms": [
+          {
+            "name": "Mechanical 201",
+            "capacity": 60,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Mechanical 202",
+            "capacity": 60,
+            "status": "In Session",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Industrial Robotics Center",
+            "capacity": 40,
+            "status": "In Session",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Mechatronics Lab",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      },
+      {
+        "level": "Level 3",
+        "level_code": "3",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 3 CAD/CAM Computing Hall - Main Entrance",
+            "panorama": "/static/streetview/mech/level3/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "CAD Modeling Lab",
+            "capacity": 50,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "FEA Simulation Lab",
+            "capacity": 45,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Faculty Research Lounge",
+            "capacity": 25,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "Central Library": {
+    "id": "central-library",
+    "name": "Central Library",
+    "aliases": [
+      "central library",
+      "library"
+    ],
+    "type": "facility",
+    "height": 12,
+    "desc": "Main university library featuring digital catalogs, extensive reading rooms, and reference sections.",
+    "hours": "08:00 - 22:00",
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Main Library Circulation Foyer & Turnstiles - Main Entrance",
+            "panorama": "/static/streetview/central-library/ground/entrance.jpg",
+            "hotSpots": [
+              {
+                "pitch": -5,
+                "yaw": 0,
+                "type": "scene",
+                "text": "Enter Main Reading Hall \u2192",
+                "sceneId": "reading_hall"
+              }
+            ]
+          },
+          "reading_hall": {
+            "title": "Main Reading Hall & Reference Aisle",
+            "panorama": "/static/streetview/central-library/ground/reading_hall.jpg",
+            "hotSpots": [
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Back to Library Entrance",
+                "sceneId": "entrance"
+              }
+            ]
+          }
+        },
+        "rooms": [
+          {
+            "name": "General Reading Hall",
+            "capacity": 250,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Digital Catalog Kiosks",
+            "capacity": 30,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Reference & Research Section",
+            "capacity": 80,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      },
+      {
+        "level": "Level 1",
+        "level_code": "1",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 1 Digital Library & Periodicals - Main Entrance",
+            "panorama": "/static/streetview/central-library/level1/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Digital Resource Center",
+            "capacity": 60,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Scholarly Journal Archive",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Quiet Study Pods",
+            "capacity": 50,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "The Hub": {
+    "id": "the-hub",
+    "name": "The Hub",
+    "aliases": [
+      "the hub",
+      "kle tech. canteen",
+      "canteen"
+    ],
+    "type": "facility",
+    "height": 6,
+    "desc": "Main campus food court (formerly KLE Tech Canteen) with multi-cuisine counters and student lounge.",
+    "hours": "07:30 - 21:00",
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "The Hub Food Court Entrance & Dining Hall - Main Entrance",
+            "panorama": "/static/streetview/the-hub/ground/entrance.jpg",
+            "hotSpots": [
+              {
+                "pitch": -5,
+                "yaw": 0,
+                "type": "scene",
+                "text": "Walk into Dining Concourse \u2192",
+                "sceneId": "canteen"
+              }
+            ]
+          },
+          "canteen": {
+            "title": "The Hub - Student Dining Concourse",
+            "panorama": "/static/streetview/the-hub/ground/canteen.jpg",
+            "hotSpots": [
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Back to Hub Entrance",
+                "sceneId": "entrance"
+              }
+            ]
+          }
+        },
+        "rooms": [
+          {
+            "name": "Main Student Dining Atrium",
+            "capacity": 350,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Multi-Cuisine Food Counters",
+            "capacity": 12,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Coffee & Juice Kiosks",
+            "capacity": 4,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      },
+      {
+        "level": "Level 1",
+        "level_code": "1",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 1 Student Recreation Lounge & Cafe - Main Entrance",
+            "panorama": "/static/streetview/the-hub/level1/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Faculty Dining Lounge",
+            "capacity": 60,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Student Club Activity Hub",
+            "capacity": 80,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Terrace Cafe Seating",
+            "capacity": 100,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "Main Building": {
+    "id": "main-building",
+    "name": "Main Building",
+    "aliases": [
+      "kle technological university",
+      "main building",
+      "main building left",
+      "data science"
+    ],
+    "type": "academic",
+    "height": 15,
+    "dept": "Data Science & AI",
+    "students": 420,
+    "faculty": 24,
+    "hod": "Dr. Anand Deshpande",
+    "labs": [
+      "GPU Compute Lab",
+      "Applied ML Lab",
+      "Visual Analytics Studio"
+    ],
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Heritage Portico & Main Atrium - Main Entrance",
+            "panorama": "/static/streetview/main-building/ground/entrance.jpg",
+            "hotSpots": [
+              {
+                "pitch": -5,
+                "yaw": 0,
+                "type": "scene",
+                "text": "Walk Inside Main Lobby \u2192",
+                "sceneId": "lobby"
+              }
+            ]
+          },
+          "lobby": {
+            "title": "Heritage Main Atrium & Lobby",
+            "panorama": "/static/streetview/main-building/ground/lobby.jpg",
+            "hotSpots": [
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Back to Portico Entrance",
+                "sceneId": "entrance"
+              }
+            ]
+          }
+        },
+        "rooms": [
+          {
+            "name": "Data Science & AI Center",
+            "capacity": 45,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Applied ML Lab",
+            "capacity": 40,
+            "status": "In Session",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Executive Boardroom",
+            "capacity": 30,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      },
+      {
+        "level": "Level 1",
+        "level_code": "1",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 1 Dean Academics & AI Concourse - Main Entrance",
+            "panorama": "/static/streetview/main-building/level1/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "AI Analytics Studio",
+            "capacity": 50,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "GPU Compute Facility",
+            "capacity": 35,
+            "status": "In Session",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "School of Civil Engineering": {
+    "id": "civil",
+    "name": "School of Civil Engineering",
+    "aliases": [
+      "civil engineering",
+      "civil engineering department",
+      "civil"
+    ],
+    "type": "academic",
+    "height": 12,
+    "dept": "Civil Engineering",
+    "students": 480,
+    "faculty": 30,
+    "hod": "Dr. Shridhar Kulkarni",
+    "labs": [
+      "Structures Lab",
+      "Geotechnical Lab",
+      "Transportation Lab"
+    ],
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Civil Engineering Main Entrance & Testing Hall - Main Entrance",
+            "panorama": "/static/streetview/civil/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Structural Engineering Lab",
+            "capacity": 50,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Concrete Technology Bay",
+            "capacity": 45,
+            "status": "In Session",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "Department of Biotechnology": {
+    "id": "biotech",
+    "name": "Department of Biotechnology",
+    "aliases": [
+      "department of biotechnology",
+      "biotech"
+    ],
+    "type": "academic",
+    "height": 12,
+    "dept": "Biotech & Chemical Eng",
+    "students": 450,
+    "faculty": 30,
+    "hod": "Dr. Asha Mirji / Dr. Prakash Naik",
+    "labs": [
+      "Bioprocess Lab",
+      "Unit Operations Lab",
+      "Molecular Biology Lab"
+    ],
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "exterior",
+        "scenes": {
+          "exterior": {
+            "title": "Department of Biotechnology - Building Exterior",
+            "panorama": "/static/streetview/biotech/ground_floor/IMG_20261215_172927461.jpg",
+            "is_360": false,
+            "hotSpots": [
+              {
+                "pitch": -5,
+                "yaw": 0,
+                "type": "scene",
+                "text": "\ud83d\udeaa Walk Up to Main Entrance \u2192",
+                "sceneId": "entrance"
+              }
+            ]
+          },
+          "entrance": {
+            "title": "Biotechnology Main Entrance & Portico",
+            "panorama": "/static/streetview/biotech/ground_floor/IMG_20261215_173019468.jpg",
+            "is_360": false,
+            "hotSpots": [
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Step Outside to Building Exterior",
+                "sceneId": "exterior"
+              },
+              {
+                "pitch": -5,
+                "yaw": 0,
+                "type": "scene",
+                "text": "Walk Inside Main Corridor \u2192",
+                "sceneId": "main_corridor"
+              }
+            ]
+          },
+          "main_corridor": {
+            "title": "Ground Floor Main Corridor & Foyer",
+            "panorama": "/static/streetview/biotech/ground_floor/IMG_20261215_173129635.jpg",
+            "is_360": false,
+            "hotSpots": [
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Back to Main Entrance",
+                "sceneId": "entrance"
+              },
+              {
+                "pitch": -5,
+                "yaw": 0,
+                "type": "scene",
+                "text": "Move to rooms passage \u2192",
+                "sceneId": "rooms_passage"
+              }
+            ]
+          },
+          "rooms_passage": {
+            "title": "rooms passage",
+            "panorama": "/static/streetview/biotech/ground_floor/IMG_20261215_173339530.jpg",
+            "is_360": false,
+            "hotSpots": [
+              {
+                "pitch": -6,
+                "yaw": 180,
+                "type": "scene",
+                "text": "\u2190 Back to Ground Floor Main Corridor & Foyer",
+                "sceneId": "main_corridor"
+              }
+            ]
+          }
+        },
+        "rooms": [
+          {
+            "name": "Bioprocess & Fermentation Lab",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "main_corridor"
+          },
+          {
+            "name": "Molecular Biology Lab",
+            "capacity": 35,
+            "status": "In Session",
+            "sceneId": "main_corridor"
+          },
+          {
+            "name": "Bioinformatics Studio",
+            "capacity": 30,
+            "status": "Available",
+            "sceneId": "main_corridor"
+          }
+        ],
+        "streetview": {
+          "image": "/static/streetview/biotech/ground_floor/IMG_20261215_173339530.jpg",
+          "is_360": false,
+          "title": "Department of Biotechnology - Ground Floor"
+        }
+      },
+      {
+        "level": "Level 1",
+        "level_code": "1",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 1 Upper Corridor & Glass Atrium",
+            "panorama": "/static/streetview/biotech/level_1/IMG_20261215_173537531.jpg",
+            "is_360": false,
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Plant Tissue Culture Lab",
+            "capacity": 30,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Analytical Instrumentation Facility",
+            "capacity": 25,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ],
+        "streetview": {
+          "image": "/static/streetview/biotech/level_1/IMG_20261215_173537531.jpg",
+          "is_360": false,
+          "title": "Department of Biotechnology - Level 1"
+        }
+      }
+    ]
+  },
+  "BVB Junior Boys Hostel": {
+    "id": "boys-hostel",
+    "name": "BVB Junior Boys Hostel",
+    "aliases": [
+      "bvb junior boys hostel",
+      "junior boys hostel",
+      "boys hostel"
+    ],
+    "type": "hostel",
+    "height": 12,
+    "desc": "Accommodation for junior year male students with attached mess, sports room, and study rooms.",
+    "hours": "24 Hours (Curfew 21:00)",
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "BVB Junior Boys Hostel Main Gate & Reception - Main Entrance",
+            "panorama": "/static/streetview/boys-hostel/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Common Recreation Room",
+            "capacity": 50,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Dining Mess Hall",
+            "capacity": 180,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Warden Office",
+            "capacity": 10,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      },
+      {
+        "level": "Level 1",
+        "level_code": "1",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 1 Residential Wing A - Main Entrance",
+            "panorama": "/static/streetview/boys-hostel/level1/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Study Hall 101",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Student Resident Rooms 101-130",
+            "capacity": 60,
+            "status": "In Session",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "KLE Girls Hostel": {
+    "id": "girls-hostel",
+    "name": "KLE Girls Hostel",
+    "aliases": [
+      "kle girls hostel",
+      "girls hostel"
+    ],
+    "type": "hostel",
+    "height": 15,
+    "desc": "Secure accommodation for female students featuring integrated dining, gym, and recreation rooms.",
+    "hours": "24 Hours (Curfew 20:30)",
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "KLE Girls Hostel Main Security Gate & Foyer - Main Entrance",
+            "panorama": "/static/streetview/girls-hostel/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Student Lounge & Dining Mess",
+            "capacity": 200,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Warden & Administration Office",
+            "capacity": 10,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Indoor Gym & Recreation",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      },
+      {
+        "level": "Level 1",
+        "level_code": "1",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 1 Residential Wing 1 - Main Entrance",
+            "panorama": "/static/streetview/girls-hostel/level1/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Quiet Study Hall",
+            "capacity": 50,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Resident Rooms 101-125",
+            "capacity": 50,
+            "status": "In Session",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "BVB Gymkhana": {
+    "id": "gymkhana",
+    "name": "BVB Gymkhana",
+    "aliases": [
+      "bvb gymkhana",
+      "gym",
+      "gymkhana"
+    ],
+    "type": "facility",
+    "height": 8,
+    "desc": "Strength and cardio floor with certified instructors and fitness equipment.",
+    "hours": "06:00 - 21:00",
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "BVB Gymkhana Main Sports Foyer - Main Entrance",
+            "panorama": "/static/streetview/gymkhana/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Strength & Conditioning Floor",
+            "capacity": 70,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Cardio & Aerobics Center",
+            "capacity": 50,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Certified Instructor Desk",
+            "capacity": 10,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "Cricket Ground": {
+    "id": "cricket-ground",
+    "name": "Cricket Ground",
+    "aliases": [
+      "cricket ground",
+      "ground"
+    ],
+    "type": "facility",
+    "height": 0.1,
+    "desc": "Full-size cricket and football turf located beside the BVB Gymkhana.",
+    "hours": "06:00 - 19:00",
+    "floors": [
+      {
+        "level": "Ground Level",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "University Cricket Pavilion & Turf Entrance - Main Entrance",
+            "panorama": "/static/streetview/cricket-ground/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Main Turf Cricket Pitch",
+            "capacity": 30,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Football Field & Running Track",
+            "capacity": 50,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Sports Pavilion & Dugouts",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "Amphitheater": {
+    "id": "amphitheater",
+    "name": "Amphitheater",
+    "aliases": [
+      "amphitheater",
+      "amphitheatre"
+    ],
+    "type": "facility",
+    "height": 1.5,
+    "desc": "Open-air venue for student cultural events, technical clubs, and university assemblies.",
+    "hours": "24 Hours",
+    "floors": [
+      {
+        "level": "Ground Level",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Amphitheater Open-Air Stage & Arena Entrance - Main Entrance",
+            "panorama": "/static/streetview/amphitheater/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Main Performance Stage",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Open-Air Tiered Seating Arena",
+            "capacity": 800,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Green Rooms & AV Control Booth",
+            "capacity": 15,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "Mech Circle": {
+    "id": "mech-circle",
+    "name": "Mech Circle",
+    "aliases": [
+      "mech circle",
+      "amphi circle"
+    ],
+    "type": "facility",
+    "height": 0.1,
+    "desc": "Prominent traffic circle and meeting landmark between Amphitheater and Mechanical building.",
+    "hours": "24 Hours",
+    "floors": [
+      {
+        "level": "Ground Level",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Mech Circle Landmark & Pedestrian Plaza - Main Entrance",
+            "panorama": "/static/streetview/mech-circle/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Central Traffic Roundabout & Monument",
+            "capacity": 20,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Student Meeting Concourse",
+            "capacity": 100,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "Indoor Sports Arena": {
+    "id": "indoor-sports-arena",
+    "name": "Indoor Sports Arena",
+    "aliases": [
+      "indoor sports arena",
+      "arena"
+    ],
+    "type": "facility",
+    "height": 10,
+    "desc": "Wooden badminton courts, table tennis hall, and indoor basketball court.",
+    "hours": "06:00 - 20:00",
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Indoor Sports Arena Main Entrance - Main Entrance",
+            "panorama": "/static/streetview/indoor-sports-arena/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Wooden Badminton Courts (1-4)",
+            "capacity": 30,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Table Tennis Arena",
+            "capacity": 25,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Indoor Basketball Court",
+            "capacity": 40,
+            "status": "In Session",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "Deshpande Foundation": {
+    "id": "deshpande-foundation",
+    "name": "Deshpande Foundation",
+    "aliases": [
+      "deshpande foundation",
+      "sandbox startups"
+    ],
+    "type": "facility",
+    "height": 14,
+    "desc": "Incubation and social entrepreneurship hub fostering startup ventures.",
+    "hours": "09:00 - 19:00",
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Deshpande Foundation Main Innovation Lobby - Main Entrance",
+            "panorama": "/static/streetview/deshpande-foundation/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Sandbox Startups Co-Working Arena",
+            "capacity": 120,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Venture Pitch Auditorium",
+            "capacity": 90,
+            "status": "In Session",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Incubation Acceleration Pods",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      },
+      {
+        "level": "Level 1",
+        "level_code": "1",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 1 Maker Studio & Founder Suites - Main Entrance",
+            "panorama": "/static/streetview/deshpande-foundation/level1/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Hardware Prototyping Maker Lab",
+            "capacity": 45,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Executive Mentor Boardroom",
+            "capacity": 25,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "LHC": {
+    "id": "lhc",
+    "name": "LHC (Lecture Hall Complex)",
+    "aliases": [
+      "lhc",
+      "lecture hall complex"
+    ],
+    "type": "academic",
+    "height": 16,
+    "dept": "First Year Engineering & Common Lecture Halls",
+    "students": 1600,
+    "faculty": 70,
+    "hod": "Dean Academics",
+    "labs": [
+      "Applied Physics Lab",
+      "Chemistry Lab",
+      "Basic Electrical Lab"
+    ],
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "LHC Main Entrance Foyer & Concourse - Main Entrance",
+            "panorama": "/static/streetview/lhc/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "LHC Mega-Auditorium 1",
+            "capacity": 200,
+            "status": "In Session",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "LHC Auditorium 2",
+            "capacity": 180,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Smart Seminar Hall A",
+            "capacity": 90,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      },
+      {
+        "level": "Level 1",
+        "level_code": "1",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 1 Lecture Hall Concourse - Main Entrance",
+            "panorama": "/static/streetview/lhc/level1/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "LHC Lecture Hall 101",
+            "capacity": 120,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "LHC Lecture Hall 102",
+            "capacity": 120,
+            "status": "In Session",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Tutorial Room 1",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      },
+      {
+        "level": "Level 2",
+        "level_code": "2",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 2 Tiered Classroom Gallery - Main Entrance",
+            "panorama": "/static/streetview/lhc/level2/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "LHC Lecture Hall 201",
+            "capacity": 120,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "LHC Lecture Hall 202",
+            "capacity": 120,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Applied Physics Lab",
+            "capacity": 60,
+            "status": "In Session",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "Main Building 2 (Admin Section)": {
+    "id": "admin-section",
+    "name": "Main Building 2 (Admin Section)",
+    "type": "academic",
+    "height": 15,
+    "dept": "Electrical, Electronics & Administration",
+    "students": 1400,
+    "faculty": 82,
+    "hod": "Dr. Suresh Hebbar / Dr. Rajashekar Patil",
+    "labs": [
+      "VLSI Design Lab",
+      "Smart Grid Lab",
+      "Embedded Systems Lab"
+    ],
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Central Administration & Registrar Foyer - Main Entrance",
+            "panorama": "/static/streetview/admin-section/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Registrar Office",
+            "capacity": 20,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Student Affairs Helpdesk",
+            "capacity": 30,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Central Accounts",
+            "capacity": 25,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      },
+      {
+        "level": "Level 1",
+        "level_code": "1",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 1 Vice Chancellor Wing & EEE Labs - Main Entrance",
+            "panorama": "/static/streetview/admin-section/level1/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Smart Grid Research Lab",
+            "capacity": 40,
+            "status": "In Session",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "VLSI Design Center",
+            "capacity": 45,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "Civil Engineering Department": {
+    "id": "civil-dept",
+    "name": "Civil Engineering Department",
+    "type": "academic",
+    "height": 12,
+    "dept": "Civil Engineering",
+    "students": 480,
+    "faculty": 30,
+    "hod": "Dr. Shridhar Kulkarni",
+    "labs": [
+      "Structures Lab",
+      "Geotechnical Lab",
+      "Transportation Lab"
+    ],
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Civil Engineering Main Entrance & Testing Hall - Main Entrance",
+            "panorama": "/static/streetview/civil-dept/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Structural Engineering Lab",
+            "capacity": 50,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Concrete Technology Bay",
+            "capacity": 45,
+            "status": "In Session",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Department Office",
+            "capacity": 20,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      },
+      {
+        "level": "Level 1",
+        "level_code": "1",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 1 Geotechnical & CAD Concourse - Main Entrance",
+            "panorama": "/static/streetview/civil-dept/level1/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Geotechnical Lab",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Surveying & GIS Studio",
+            "capacity": 45,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Lecture Hall C1",
+            "capacity": 60,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "Civil Engineering Labs": {
+    "id": "civil-annex",
+    "name": "Civil Engineering Labs",
+    "type": "academic",
+    "height": 10,
+    "dept": "Civil Engineering Labs & Survey Section",
+    "students": 200,
+    "faculty": 15,
+    "hod": "Dr. Shridhar Kulkarni",
+    "labs": [
+      "Surveying Lab",
+      "Environmental Engineering Lab"
+    ],
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Civil Engineering Labs & Annex Entrance - Main Entrance",
+            "panorama": "/static/streetview/civil-annex/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Transportation Engineering Lab",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Environmental Testing Bay",
+            "capacity": 35,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "EC & EE Building": {
+    "id": "ec-ee",
+    "name": "EC & EE Building",
+    "type": "academic",
+    "height": 14,
+    "dept": "Electronics & Communication",
+    "students": 750,
+    "faculty": 45,
+    "hod": "Dr. Rajashekar Patil",
+    "labs": [
+      "Signal Processing Lab",
+      "Communication Lab"
+    ],
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "EC & EE Department Main Entrance Foyer - Main Entrance",
+            "panorama": "/static/streetview/ec-ee/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Embedded Systems Lab",
+            "capacity": 45,
+            "status": "In Session",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Analog Electronics Lab",
+            "capacity": 50,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Digital Signal Processing Lab",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      },
+      {
+        "level": "Level 1",
+        "level_code": "1",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 1 Communication & Microwave Wing - Main Entrance",
+            "panorama": "/static/streetview/ec-ee/level1/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Microwave & Antenna Lab",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Optical Fiber Lab",
+            "capacity": 35,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Smart Classroom E1",
+            "capacity": 60,
+            "status": "In Session",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "IMSR MBA College": {
+    "id": "imsr-mba",
+    "name": "IMSR MBA College",
+    "type": "academic",
+    "height": 14,
+    "dept": "School of Management Studies & Research",
+    "students": 240,
+    "faculty": 18,
+    "hod": "Dr. Basavaraj S.",
+    "labs": [
+      "Business Analytics Lab",
+      "Finance Simulation Lab"
+    ],
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "IMSR MBA College Main Entrance & Foyer - Main Entrance",
+            "panorama": "/static/streetview/imsr-mba/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Management Lecture Theatre 1",
+            "capacity": 70,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Business Analytics & FinTech Lab",
+            "capacity": 45,
+            "status": "In Session",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Dean & Placement Office",
+            "capacity": 20,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      },
+      {
+        "level": "Level 1",
+        "level_code": "1",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "Level 1 Executive Seminar Concourse - Main Entrance",
+            "panorama": "/static/streetview/imsr-mba/level1/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Case Study Syndicate Rooms (1-4)",
+            "capacity": 40,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Management Lecture Theatre 2",
+            "capacity": 70,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "School of Management Studies & Research": {
+    "id": "smsr",
+    "name": "School of Management Studies & Research",
+    "type": "academic",
+    "height": 12,
+    "dept": "Executive MBA & Research Center",
+    "students": 150,
+    "faculty": 12,
+    "hod": "Dr. Basavaraj S.",
+    "labs": [
+      "Case Study Syndicate",
+      "Behavioral Lab"
+    ],
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "School of Management Studies Main Foyer - Main Entrance",
+            "panorama": "/static/streetview/smsr/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Executive Classroom 1",
+            "capacity": 60,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Corporate Interaction Lounge",
+            "capacity": 35,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "BT Auditorium": {
+    "id": "bt-auditorium",
+    "name": "BT Auditorium",
+    "type": "facility",
+    "height": 10,
+    "desc": "Air-conditioned 400-seat university conference and symposium hall.",
+    "hours": "09:00 - 18:00",
+    "floors": [
+      {
+        "level": "Ground Floor",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "BT Auditorium Main Entrance & Lobby - Main Entrance",
+            "panorama": "/static/streetview/bt-auditorium/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Grand Air-Conditioned Auditorium",
+            "capacity": 400,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Stage & VIP Guest Green Room",
+            "capacity": 25,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Acoustic Sound Control Booth",
+            "capacity": 10,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  },
+  "BVB College BRT Station": {
+    "id": "brt-station",
+    "name": "BVB College BRT Station",
+    "type": "facility",
+    "height": 5,
+    "desc": "Hubballi-Dharwad Bus Rapid Transit (HDBRTS) main campus station.",
+    "hours": "06:00 - 23:00",
+    "floors": [
+      {
+        "level": "Ground Level",
+        "level_code": "G",
+        "default_scene": "entrance",
+        "scenes": {
+          "entrance": {
+            "title": "BVB College HDBRTS Station Concourse - Main Entrance",
+            "panorama": "/static/streetview/brt-station/ground/entrance.jpg",
+            "hotSpots": []
+          }
+        },
+        "rooms": [
+          {
+            "name": "Main Ticketing & Smart Card Turnstiles",
+            "capacity": 20,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Northbound Platform (Hubballi Central)",
+            "capacity": 80,
+            "status": "Available",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Southbound Platform (Dharwad City)",
+            "capacity": 80,
+            "status": "Available",
+            "sceneId": "entrance"
+          }
+        ]
+      }
+    ]
+  }
+}

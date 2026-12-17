@@ -12,7 +12,9 @@
         "amenity": "college",
         "area": "yes",
         "building": "yes",
-        "name": "IMSR MBA College"
+        "name": "IMSR MBA College",
+        "feature_type": "building",
+        "building_id": "imsr-mba"
       },
       "geometry": {
         "type": "Polygon",
@@ -48,7 +50,9 @@
       "properties": {
         "@id": "way/381453309",
         "building": "yes",
-        "name": "Civil Engineering Department"
+        "name": "Civil Engineering Department",
+        "feature_type": "building",
+        "building_id": "civil-dept"
       },
       "geometry": {
         "type": "Polygon",
@@ -112,7 +116,9 @@
       "properties": {
         "@id": "way/381453921",
         "building": "yes",
-        "name": "Department of Electrical and Electronics Engineering"
+        "name": "Main Building 2 (Admin Section)",
+        "feature_type": "building",
+        "building_id": "admin-section"
       },
       "geometry": {
         "type": "Polygon",
@@ -188,7 +194,9 @@
       "properties": {
         "@id": "way/381454191",
         "building": "yes",
-        "name": "Deshpande Foundation"
+        "name": "Deshpande Foundation",
+        "feature_type": "building",
+        "building_id": "deshpande-foundation"
       },
       "geometry": {
         "type": "Polygon",
@@ -224,7 +232,9 @@
       "properties": {
         "@id": "way/381454704",
         "building": "yes",
-        "name": "BT Auditorium"
+        "name": "BT Auditorium",
+        "feature_type": "building",
+        "building_id": "bt-auditorium"
       },
       "geometry": {
         "type": "Polygon",
@@ -276,7 +286,9 @@
       "properties": {
         "@id": "way/381454798",
         "building": "yes",
-        "name": "C-LITE"
+        "name": "C-LITE",
+        "feature_type": "building",
+        "building_id": "c-lite"
       },
       "geometry": {
         "type": "Polygon",
@@ -332,7 +344,9 @@
       "properties": {
         "@id": "way/381456907",
         "building": "yes",
-        "name": "KLE Tech. Canteen"
+        "name": "The Hub (Campus Canteen)",
+        "feature_type": "building",
+        "building_id": "the-hub"
       },
       "geometry": {
         "type": "Polygon",
@@ -384,7 +398,9 @@
       "properties": {
         "@id": "way/388050619",
         "building": "yes",
-        "name": "School of Mechanical Engineering"
+        "name": "School of Mechanical Engineering",
+        "feature_type": "building",
+        "building_id": "mech"
       },
       "geometry": {
         "type": "Polygon",
@@ -446,8 +462,10 @@
         "alt_name": "BVBCET",
         "building": "university",
         "building:levels": "5",
-        "name": "KLE Technological University",
-        "old_name": "B.V. Bhoomaraddi College of Engineering and Technology"
+        "name": "Main Building (Data Science & AI)",
+        "old_name": "B.V. Bhoomaraddi College of Engineering and Technology",
+        "feature_type": "building",
+        "building_id": "main-building"
       },
       "geometry": {
         "type": "Polygon",
@@ -535,7 +553,9 @@
       "properties": {
         "@id": "way/388062012",
         "building": "yes",
-        "name": "LHC"
+        "name": "LHC (Lecture Hall Complex)",
+        "feature_type": "building",
+        "building_id": "lhc"
       },
       "geometry": {
         "type": "Polygon",
@@ -619,7 +639,9 @@
       "properties": {
         "@id": "way/388062017",
         "building": "yes",
-        "name": "Department of Biotechnology"
+        "name": "Department of Biotechnology",
+        "feature_type": "building",
+        "building_id": "biotech"
       },
       "geometry": {
         "type": "Polygon",
@@ -683,8 +705,10 @@
       "properties": {
         "@id": "way/552744239",
         "building": "yes",
-        "name": "BVB Junior boys hostel",
-        "tourism": "hostel"
+        "name": "BVB Junior Boys Hostel",
+        "tourism": "hostel",
+        "feature_type": "building",
+        "building_id": "boys-hostel"
       },
       "geometry": {
         "type": "Polygon",
@@ -785,7 +809,9 @@
         "@id": "way/552744240",
         "building": "yes",
         "building:levels": "2",
-        "name": "School of Management Studies &Research"
+        "name": "School of Management Studies & Research",
+        "feature_type": "building",
+        "building_id": "smsr"
       },
       "geometry": {
         "type": "Polygon",
@@ -898,8 +924,10 @@
         "@id": "way/552763964",
         "amenity": "sports",
         "building": "yes",
-        "name": "Gym",
-        "sport": "multi"
+        "name": "BVB Gymkhana",
+        "sport": "multi",
+        "feature_type": "building",
+        "building_id": "gymkhana"
       },
       "geometry": {
         "type": "Polygon",
@@ -946,8 +974,10 @@
         "building": "yes",
         "bus": "yes",
         "name": "BVB College BRT Station",
-        "name:kn": "ಭೂಮರೆಡ್ಡಿ ಕಾಲೇಜು",
-        "public_transport": "station"
+        "name:kn": "\u0cad\u0cc2\u0cae\u0cb0\u0cc6\u0ca1\u0ccd\u0ca1\u0cbf \u0c95\u0cbe\u0cb2\u0cc7\u0c9c\u0cc1",
+        "public_transport": "station",
+        "feature_type": "building",
+        "building_id": "brt-station"
       },
       "geometry": {
         "type": "Polygon",
@@ -984,7 +1014,9 @@
         "@id": "way/1547959743",
         "building": "yes",
         "building:levels": "4",
-        "name": "EC and EE Building"
+        "name": "EC & EE Building",
+        "feature_type": "building",
+        "building_id": "ec-ee"
       },
       "geometry": {
         "type": "Polygon",
@@ -1025,7 +1057,9 @@
         "@id": "way/1547959744",
         "building": "yes",
         "building:levels": "3",
-        "name": "Civil Engineering"
+        "name": "Civil Engineering Labs",
+        "feature_type": "building",
+        "building_id": "civil-annex"
       },
       "geometry": {
         "type": "Polygon",
@@ -1081,7 +1115,9 @@
       "properties": {
         "@id": "way/1547959747",
         "building": "yes",
-        "name": "Amphitheater"
+        "name": "Amphitheater",
+        "feature_type": "building",
+        "building_id": "amphitheater"
       },
       "geometry": {
         "type": "Polygon",
@@ -1164,7 +1200,8 @@
       "id": "way/222447416",
       "properties": {
         "@id": "way/222447416",
-        "highway": "residential"
+        "highway": "residential",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -1276,9 +1313,10 @@
         "alt_name": "P B road",
         "highway": "primary",
         "name": "Pune Bangalore Road",
-        "name:kn": "ಧಾರವಾಡ ಹುಬ್ಬಳ್ಳಿ ಹೆದ್ದಾರಿ",
+        "name:kn": "\u0ca7\u0cbe\u0cb0\u0cb5\u0cbe\u0ca1 \u0cb9\u0cc1\u0cac\u0ccd\u0cac\u0cb3\u0ccd\u0cb3\u0cbf \u0cb9\u0cc6\u0ca6\u0ccd\u0ca6\u0cbe\u0cb0\u0cbf",
         "oneway": "yes",
-        "ref": "SH73"
+        "ref": "SH73",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -1442,9 +1480,10 @@
         "alt_name": "P B road",
         "highway": "primary",
         "name": "Pune Bangalore Road",
-        "name:kn": "ಪುಣೆ-ಬೆಂಗಳೂರು ರಸ್ತೆ",
+        "name:kn": "\u0caa\u0cc1\u0ca3\u0cc6-\u0cac\u0cc6\u0c82\u0c97\u0cb3\u0cc2\u0cb0\u0cc1 \u0cb0\u0cb8\u0ccd\u0ca4\u0cc6",
         "oneway": "yes",
-        "ref": "SH73"
+        "ref": "SH73",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -1613,7 +1652,8 @@
       "id": "way/381456662",
       "properties": {
         "@id": "way/381456662",
-        "highway": "service"
+        "highway": "service",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -1658,7 +1698,8 @@
       "id": "way/381456894",
       "properties": {
         "@id": "way/381456894",
-        "highway": "residential"
+        "highway": "residential",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -1711,7 +1752,8 @@
       "id": "way/381456939",
       "properties": {
         "@id": "way/381456939",
-        "highway": "service"
+        "highway": "service",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -1753,7 +1795,8 @@
       "properties": {
         "@id": "way/388061981",
         "highway": "service",
-        "oneway": "yes"
+        "oneway": "yes",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -1844,7 +1887,8 @@
         "@id": "way/388062028",
         "highway": "service",
         "junction": "roundabout",
-        "oneway": "yes"
+        "oneway": "yes",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -1935,7 +1979,8 @@
         "@id": "way/388062050",
         "highway": "service",
         "junction": "roundabout",
-        "oneway": "yes"
+        "oneway": "yes",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -2024,7 +2069,8 @@
       "id": "way/388062061",
       "properties": {
         "@id": "way/388062061",
-        "highway": "service"
+        "highway": "service",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -2129,7 +2175,8 @@
       "id": "way/388062064",
       "properties": {
         "@id": "way/388062064",
-        "highway": "service"
+        "highway": "service",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -2170,7 +2217,8 @@
         "motor_vehicle": "no",
         "name": "Awestrum/Quadrangle road",
         "surface": "ground",
-        "width": "0.5"
+        "width": "0.5",
+        "feature_type": "pathway"
       },
       "geometry": {
         "type": "LineString",
@@ -2206,7 +2254,8 @@
         "highway": "service",
         "maxheight": "none",
         "maxspeed": "20",
-        "name": "Main Building left"
+        "name": "Main Building West Access Road",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -2233,7 +2282,8 @@
         "@id": "way/552518436",
         "highway": "service",
         "maxheight": "none",
-        "name": "M"
+        "name": "Mechanical Service Way",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -2265,7 +2315,8 @@
         "highway": "service",
         "maxheight": "none",
         "maxspeed": "20",
-        "name": "Robotics and mechanical building road"
+        "name": "Robotics & Mechanical Access Road",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -2296,7 +2347,8 @@
         "@id": "way/552518438",
         "highway": "service",
         "maxspeed": "20",
-        "name": "Clite/LHC road"
+        "name": "C-LITE - LHC Link Road",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -2323,7 +2375,8 @@
         "@id": "way/552518440",
         "highway": "service",
         "maxspeed": "20",
-        "name": "C"
+        "name": "C-LITE Pedestrian Pathway",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -2346,7 +2399,8 @@
         "@id": "way/552524376",
         "highway": "pedestrian",
         "lit": "yes",
-        "width": "0.5"
+        "width": "0.5",
+        "feature_type": "pathway"
       },
       "geometry": {
         "type": "LineString",
@@ -2396,7 +2450,8 @@
       "properties": {
         "@id": "way/552524377",
         "highway": "pedestrian",
-        "lit": "yes"
+        "lit": "yes",
+        "feature_type": "pathway"
       },
       "geometry": {
         "type": "LineString",
@@ -2423,7 +2478,8 @@
         "@id": "way/552524378",
         "highway": "pedestrian",
         "lit": "yes",
-        "width": "0.5"
+        "width": "0.5",
+        "feature_type": "pathway"
       },
       "geometry": {
         "type": "LineString",
@@ -2446,7 +2502,8 @@
         "@id": "way/552524379",
         "highway": "pedestrian",
         "lit": "yes",
-        "width": "0.5"
+        "width": "0.5",
+        "feature_type": "pathway"
       },
       "geometry": {
         "type": "LineString",
@@ -2481,7 +2538,8 @@
         "@id": "way/552524380",
         "highway": "pedestrian",
         "lit": "yes",
-        "width": "0.5"
+        "width": "0.5",
+        "feature_type": "pathway"
       },
       "geometry": {
         "type": "LineString",
@@ -2512,7 +2570,8 @@
         "@id": "way/552524652",
         "highway": "pedestrian",
         "lit": "yes",
-        "width": "0.5"
+        "width": "0.5",
+        "feature_type": "pathway"
       },
       "geometry": {
         "type": "LineString",
@@ -2554,7 +2613,8 @@
       "properties": {
         "@id": "way/552741245",
         "highway": "service",
-        "name": "Clite circle"
+        "name": "C-LITE Traffic Circle",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -2627,7 +2687,8 @@
       "id": "way/552741246",
       "properties": {
         "@id": "way/552741246",
-        "highway": "service"
+        "highway": "service",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -2661,7 +2722,8 @@
       "properties": {
         "@id": "way/552741247",
         "highway": "service",
-        "name": "c"
+        "name": "C-LITE North Path",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -2682,7 +2744,8 @@
       "id": "way/552742157",
       "properties": {
         "@id": "way/552742157",
-        "highway": "pedestrian"
+        "highway": "pedestrian",
+        "feature_type": "pathway"
       },
       "geometry": {
         "type": "LineString",
@@ -2708,7 +2771,8 @@
       "properties": {
         "@id": "way/552742159",
         "highway": "service",
-        "name": "Civil"
+        "name": "Civil Campus Pathway",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -2729,7 +2793,8 @@
       "id": "way/552763963",
       "properties": {
         "@id": "way/552763963",
-        "highway": "service"
+        "highway": "service",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -2755,8 +2820,9 @@
       "properties": {
         "@id": "way/552763965",
         "highway": "pedestrian",
-        "name": "EC",
-        "width": "0.5"
+        "name": "EC Pedestrian Link",
+        "width": "0.5",
+        "feature_type": "pathway"
       },
       "geometry": {
         "type": "LineString",
@@ -2790,7 +2856,8 @@
       "properties": {
         "@id": "way/628531516",
         "highway": "busway",
-        "oneway": "yes"
+        "oneway": "yes",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -2836,7 +2903,8 @@
       "properties": {
         "@id": "way/628531517",
         "highway": "busway",
-        "oneway": "yes"
+        "oneway": "yes",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -2957,7 +3025,8 @@
       "id": "way/762862422",
       "properties": {
         "@id": "way/762862422",
-        "highway": "residential"
+        "highway": "residential",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -3010,7 +3079,8 @@
       "id": "way/843322183",
       "properties": {
         "@id": "way/843322183",
-        "highway": "residential"
+        "highway": "residential",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -3096,7 +3166,8 @@
       "properties": {
         "@id": "way/843340836",
         "highway": "service",
-        "source": "digitalglobe"
+        "source": "digitalglobe",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -3134,7 +3205,8 @@
       "properties": {
         "@id": "way/843361554",
         "highway": "service",
-        "source": "digitalglobe"
+        "source": "digitalglobe",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -3156,7 +3228,8 @@
       "properties": {
         "@id": "way/844242660",
         "highway": "residential",
-        "source": "digitalglobe"
+        "source": "digitalglobe",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -3178,7 +3251,8 @@
       "properties": {
         "@id": "way/844940029",
         "highway": "service",
-        "oneway": "yes"
+        "oneway": "yes",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -3203,7 +3277,8 @@
       "id": "way/976570934",
       "properties": {
         "@id": "way/976570934",
-        "highway": "service"
+        "highway": "service",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -3248,7 +3323,8 @@
       "id": "way/977790802",
       "properties": {
         "@id": "way/977790802",
-        "highway": "service"
+        "highway": "service",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -3274,7 +3350,8 @@
       "properties": {
         "@id": "way/1043327604",
         "highway": "service",
-        "source": "maxar"
+        "source": "maxar",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -3300,7 +3377,8 @@
       "properties": {
         "@id": "way/1043327605",
         "highway": "service",
-        "source": "maxar"
+        "source": "maxar",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -3322,7 +3400,8 @@
       "properties": {
         "@id": "way/1043327611",
         "highway": "pedestrian",
-        "source": "maxar"
+        "source": "maxar",
+        "feature_type": "pathway"
       },
       "geometry": {
         "type": "LineString",
@@ -3348,7 +3427,8 @@
       "properties": {
         "@id": "way/1043327612",
         "highway": "service",
-        "source": "maxar"
+        "source": "maxar",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -3370,7 +3450,8 @@
       "properties": {
         "@id": "way/1043327614",
         "highway": "service",
-        "source": "maxar"
+        "source": "maxar",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -3391,7 +3472,8 @@
       "id": "way/1083158288",
       "properties": {
         "@id": "way/1083158288",
-        "highway": "service"
+        "highway": "service",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -3428,7 +3510,8 @@
       "id": "way/1083501031",
       "properties": {
         "@id": "way/1083501031",
-        "highway": "service"
+        "highway": "service",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -3477,7 +3560,8 @@
       "id": "way/1103857393",
       "properties": {
         "@id": "way/1103857393",
-        "highway": "footway"
+        "highway": "footway",
+        "feature_type": "road"
       },
       "geometry": {
         "type": "LineString",
@@ -3500,7 +3584,8 @@
         "@id": "way/1106108742",
         "highway": "pedestrian",
         "lit": "yes",
-        "width": "0.5"
+        "width": "0.5",
+        "feature_type": "pathway"
       },
       "geometry": {
         "type": "LineString",
