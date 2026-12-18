@@ -19,6 +19,7 @@ ALLOWED_UI_ACTIONS = {
     "open_building",
     "pan_to",
     "launch_streetview",
+    "launch_video_walk",
     "start_live_nav",
     "start_test_walk",
 }
@@ -502,6 +503,15 @@ class AgentNavigator:
             if args.get("auto_open", False):
                 ui_actions.append(act)
             quick_actions.append({"label": f"🚶 Inside {bldg['name']} (360°)", "action": act})
+            if bldg.get("video_walk"):
+                quick_actions.append({
+                    "label": f"🎬 Video Walk: {bldg['name']}",
+                    "action": {
+                        "type": "launch_video_walk",
+                        "building_name": bldg["name"],
+                        "floor_index": floor_idx,
+                    },
+                })
             return {"status": "ready", "building": bldg["name"], "floor_index": floor_idx, "scene_id": scene_id}
         return {"error": f"Unknown tool: {name}"}
 
@@ -798,6 +808,9 @@ class AgentNavigator:
                         "room_name": rm_name,
                         "category": rm.get("category", "room"),
                         "scene_id": rm.get("sceneId", ""),
+                        "video_clip": rm.get("video_clip", ""),
+                        "video_time": rm.get("video_time", 0),
+                        "has_video_walk": bool(b.get("video_walk")),
                     })
         matches.sort(key=lambda x: x["score"], reverse=True)
         return matches
@@ -835,6 +848,11 @@ class AgentNavigator:
             dest_bldg = self._resolve_building_record(dest_name)
             if dest_bldg:
                 ui_actions.append({"type": "open_building", "building_name": dest_bldg["name"]})
+                if dest_bldg.get("video_walk"):
+                    quick_actions.append({
+                        "label": f"🎬 Video Walk: {dest_bldg['name']}",
+                        "action": {"type": "launch_video_walk", "building_name": dest_bldg["name"], "floor_index": 0},
+                    })
                 if dest_bldg.get("floors"):
                     quick_actions.append({
                         "label": f"🚶 Step Inside {dest_bldg['name']} (360°)",
@@ -868,6 +886,7 @@ class AgentNavigator:
         matched_rooms = self._find_matching_rooms(msg_lower)
         is_new_student = any(w in msg_lower for w in ["new", "admission", "fresher", "freshman", "tour", "visit"])
         wants_inside = any(w in msg_lower for w in ["inside", "street view", "360", "panorama", "enter"])
+        wants_video = any(w in msg_lower for w in ["video", "walkthrough", "tour video"])
         wants_walk_start = any(w in msg_lower for w in ["start walk", "test walk", "simulate"])
 
         # Add host buildings from specific room/cabin/lab matches
@@ -927,8 +946,28 @@ class AgentNavigator:
                     "scene_id": rm_m["scene_id"],
                 },
             })
+            if rm_m.get("has_video_walk"):
+                quick_actions.append({
+                    "label": f"🎬 Walk to {rm_m['room_name']} (Video)",
+                    "action": {
+                        "type": "launch_video_walk",
+                        "building_name": rm_m["building_name"],
+                        "floor_index": rm_m["floor_index"],
+                        "video_clip": rm_m.get("video_clip", ""),
+                        "video_time": rm_m.get("video_time", 0),
+                    },
+                })
 
         for b in targets[:3]:
+            if b.get("video_walk"):
+                quick_actions.append({
+                    "label": f"🎬 Video Walk: {b['name']}",
+                    "action": {
+                        "type": "launch_video_walk",
+                        "building_name": b["name"],
+                        "floor_index": 0,
+                    },
+                })
             if b.get("floors"):
                 quick_actions.append({
                     "label": f"🚶 Inside {b['name']} (Walk View)",
@@ -940,7 +979,16 @@ class AgentNavigator:
                     },
                 })
 
-        if wants_inside and primary.get("floors"):
+        if wants_video and primary.get("video_walk"):
+            top_rm = matched_rooms[0] if matched_rooms and matched_rooms[0].get("has_video_walk") else None
+            ui_actions.append({
+                "type": "launch_video_walk",
+                "building_name": top_rm["building_name"] if top_rm else primary["name"],
+                "floor_index": top_rm["floor_index"] if top_rm else 0,
+                "video_clip": top_rm.get("video_clip", "") if top_rm else "",
+                "video_time": top_rm.get("video_time", 0) if top_rm else 0,
+            })
+        elif wants_inside and primary.get("floors"):
             top_rm = matched_rooms[0] if matched_rooms else None
             ui_actions.append({
                 "type": "launch_streetview",

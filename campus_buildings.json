@@ -1100,7 +1100,154 @@
           "title": "Department of Biotechnology - Level 1"
         }
       }
-    ]
+    ],
+    "video_walk": {
+      "default_node": "g_exterior",
+      "floor_default_nodes": {
+        "0": "g_hub",
+        "1": "f1_hub"
+      },
+      "nodes": {
+        "g_exterior": {
+          "label": "Building Exterior",
+          "floor": "Ground Floor",
+          "floor_index": 0,
+          "clip": "g_entry",
+          "time": 0.0,
+          "branches": [
+            { "label": "🚪 Walk Inside to Main Corridor", "clip": "g_entry", "to": "g_hub" }
+          ]
+        },
+        "g_hub": {
+          "label": "Ground Floor Main Corridor Hub",
+          "floor": "Ground Floor",
+          "floor_index": 0,
+          "clip": "g_entry",
+          "time": 12.0,
+          "branches": [
+            { "label": "↰ Walk Left Wing", "clip": "g_left_wing", "to": "g_left_end" },
+            { "label": "↱ Walk Right Wing", "clip": "g_right_wing", "to": "g_right_end" },
+            { "label": "🔼 Step Up to First Floor", "clip": "g_to_f1_stairs", "to": "f1_hub" },
+            { "label": "⬅ Outside / Main Entrance", "jump_node": "g_exterior" }
+          ]
+        },
+        "g_left_end": {
+          "label": "Ground Left Wing End",
+          "floor": "Ground Floor",
+          "floor_index": 0,
+          "branches": [
+            { "label": "↩ Return to Corridor Hub", "jump_node": "g_hub" }
+          ]
+        },
+        "g_right_end": {
+          "label": "Ground Right Wing End",
+          "floor": "Ground Floor",
+          "floor_index": 0,
+          "branches": [
+            { "label": "↩ Return to Corridor Hub", "jump_node": "g_hub" }
+          ]
+        },
+        "f1_hub": {
+          "label": "First Floor Landing Hub",
+          "floor": "First Floor",
+          "floor_index": 1,
+          "clip": "g_to_f1_stairs",
+          "time": 15.0,
+          "branches": [
+            { "label": "↰ Walk Floor 1 Left Wing", "clip": "f1_left_wing", "to": "f1_left_end" },
+            { "label": "↱ Walk Floor 1 Right Wing", "clip": "f1_right_wing", "to": "f1_right_end" },
+            { "label": "🔽 Go Down to Ground Floor", "jump_node": "g_hub" }
+          ]
+        },
+        "f1_left_end": {
+          "label": "First Floor Left Wing End",
+          "floor": "First Floor",
+          "floor_index": 1,
+          "branches": [
+            { "label": "↩ Return to First Floor Hub", "jump_node": "f1_hub" }
+          ]
+        },
+        "f1_right_end": {
+          "label": "First Floor Right Wing End",
+          "floor": "First Floor",
+          "floor_index": 1,
+          "branches": [
+            { "label": "↩ Return to First Floor Hub", "jump_node": "f1_hub" }
+          ]
+        }
+      },
+      "clips": {
+        "g_entry": {
+          "title": "Outside → Main Entrance → Main Corridor",
+          "floor": "Ground Floor",
+          "floor_index": 0,
+          "src": "/static/streetview/biotech/videos/g_entry.mp4",
+          "from_node": "g_exterior",
+          "to_node": "g_hub",
+          "stops": [
+            { "time": 0.0, "label": "Building Exterior" },
+            { "time": 5.0, "label": "Main Entrance & Portico" },
+            { "time": 12.0, "label": "Main Corridor Hub" }
+          ]
+        },
+        "g_left_wing": {
+          "title": "Ground Floor Left Wing",
+          "floor": "Ground Floor",
+          "floor_index": 0,
+          "src": "/static/streetview/biotech/videos/g_left_wing.mp4",
+          "from_node": "g_hub",
+          "to_node": "g_left_end",
+          "stops": [
+            { "time": 0.0, "label": "Corridor Hub (Left)" }
+          ]
+        },
+        "g_right_wing": {
+          "title": "Ground Floor Right Wing",
+          "floor": "Ground Floor",
+          "floor_index": 0,
+          "src": "/static/streetview/biotech/videos/g_right_wing.mp4",
+          "from_node": "g_hub",
+          "to_node": "g_right_end",
+          "stops": [
+            { "time": 0.0, "label": "Corridor Hub (Right)" }
+          ]
+        },
+        "g_to_f1_stairs": {
+          "title": "Stairs to First Floor",
+          "floor": "Ground Floor",
+          "floor_index": 0,
+          "src": "/static/streetview/biotech/videos/g_to_f1_stairs.mp4",
+          "from_node": "g_hub",
+          "to_node": "f1_hub",
+          "stops": [
+            { "time": 0.0, "label": "Staircase Base" },
+            { "time": 15.0, "label": "First Floor Landing" }
+          ]
+        },
+        "f1_left_wing": {
+          "title": "First Floor Left Wing",
+          "floor": "First Floor",
+          "floor_index": 1,
+          "src": "/static/streetview/biotech/videos/f1_left_wing.mp4",
+          "from_node": "f1_hub",
+          "to_node": "f1_left_end",
+          "stops": [
+            { "time": 0.0, "label": "First Floor Left Start" }
+          ]
+        },
+        "f1_right_wing": {
+          "title": "First Floor Right Wing",
+          "floor": "First Floor",
+          "floor_index": 1,
+          "src": "/static/streetview/biotech/videos/f1_right_wing.mp4",
+          "from_node": "f1_hub",
+          "to_node": "f1_right_end",
+          "stops": [
+            { "time": 0.0, "label": "First Floor Right Start" }
+          ]
+        }
+      }
+    }
   },
   "BVB Junior Boys Hostel": {
     "id": "boys-hostel",

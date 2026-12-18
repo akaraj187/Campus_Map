@@ -1015,6 +1015,120 @@
             border-color: #60a5fa;
         }
 
+        /* Branching Video Walk Player */
+        #streetview-video-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #020617;
+            display: none;
+            overflow: hidden;
+        }
+        #streetview-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #020617;
+        }
+        #sv-video-branches {
+            position: absolute;
+            bottom: 138px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            max-width: min(92vw, 720px);
+            pointer-events: none;
+            z-index: 10001;
+        }
+        .sv-video-branch-btn {
+            position: relative;
+            pointer-events: auto;
+            width: auto;
+            margin: 0;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            animation: pulse-ring 2.2s infinite;
+        }
+        .sv-video-branch-btn:hover {
+            background: #2563eb;
+            border-color: #ffffff;
+            transform: translateY(-2px) scale(1.03);
+        }
+        .sv-video-branch-btn.secondary {
+            border-color: #94a3b8;
+            animation: none;
+        }
+        #sv-video-missing-banner {
+            position: absolute;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(2, 6, 23, 0.86);
+            z-index: 10001;
+            padding: 20px;
+        }
+        .sv-video-missing-card {
+            max-width: 460px;
+            background: rgba(15, 23, 42, 0.96);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 14px;
+            padding: 18px 20px;
+            color: #e2e8f0;
+            text-align: center;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+        }
+        .video-controls-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            min-width: min(86vw, 480px);
+        }
+        .video-scrubber {
+            flex: 1;
+            accent-color: #38bdf8;
+            cursor: pointer;
+            margin: 0;
+        }
+        .video-time-label {
+            font-size: 11px;
+            color: #cbd5e1;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .video-mini-btn {
+            width: auto;
+            margin: 0;
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.12);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            white-space: nowrap;
+        }
+        .video-mini-btn:hover {
+            background: #2563eb;
+            border-color: #60a5fa;
+        }
+
         /* Responsive Mobile Polish */
         @media (max-width: 768px) {
             #custom-routing-panel {
@@ -1260,6 +1374,22 @@
             <div id="sv-flat-hotspots"></div>
         </div>
 
+        <!-- Branching Walkthrough Video Layer -->
+        <div id="streetview-video-container">
+            <video id="streetview-video" playsinline muted preload="auto"></video>
+            <div id="sv-video-branches"></div>
+            <div id="sv-video-missing-banner">
+                <div class="sv-video-missing-card">
+                    <div style="font-size: 26px; margin-bottom: 6px;">🎬</div>
+                    <h4 style="margin: 0 0 6px 0; color: #ffffff; font-size: 15px;">Walkthrough Video Not Placed Yet</h4>
+                    <p id="sv-video-missing-path" style="margin: 0 0 12px 0; font-size: 11.5px; color: #94a3b8; line-height: 1.5;"></p>
+                    <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                        <button type="button" class="btn-secondary walk-btn" onclick="exitVideoToPhotoMode()">🖼️ Switch to Photo / 360°</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Floating Google Card -->
         <div class="gmaps-card">
             <button class="gmaps-back-btn" onclick="exitStreetView()" title="Exit Street View (Esc)">←</button>
@@ -1268,7 +1398,10 @@
                 <div id="gmaps-place-sub" class="gmaps-subtitle">Computer Science & Engineering</div>
                 <div id="gmaps-place-scene" class="gmaps-badge">Level 1 • Main Corridor</div>
             </div>
-            <button id="btn-toggle-viewmode" class="btn-secondary" style="width:auto; margin:0 0 0 10px; padding:6px 10px; font-size:10px; border-radius:6px;" onclick="toggleProjectionMode()">
+            <button id="btn-launch-video-mode" class="btn-accent" style="width:auto; margin:0 0 0 8px; padding:6px 10px; font-size:10px; border-radius:6px; display:none;" onclick="enterVideoWalkFromStreetView()">
+                🎬 Video Walk
+            </button>
+            <button id="btn-toggle-viewmode" class="btn-secondary" style="width:auto; margin:0 0 0 8px; padding:6px 10px; font-size:10px; border-radius:6px;" onclick="toggleProjectionMode()">
                 🖼️ Walk Photo
             </button>
         </div>
@@ -1279,6 +1412,13 @@
         <!-- Google Maps Walk-Through Bar (Step Back / Scene Strip / Walk Forward) -->
         <div id="gmaps-walk-dock">
             <div id="walk-scene-strip" class="walk-scene-strip"></div>
+            <div id="video-walk-controls" class="video-controls-bar" style="display:none;">
+                <button id="btn-video-playpause" class="video-mini-btn" onclick="toggleVideoPlayPause()">▶ Play</button>
+                <input id="sv-video-scrubber" class="video-scrubber" type="range" min="0" max="100" step="0.1" value="0" />
+                <span id="sv-video-time" class="video-time-label">0.0s / 0.0s</span>
+                <button id="btn-video-speed" class="video-mini-btn" onclick="cycleVideoSpeed()" title="Playback speed">1x</button>
+                <button id="btn-video-mark" class="video-mini-btn" onclick="markVideoTimestamp()" title="Copy clip timestamp JSON for room tagging">📍 Mark</button>
+            </div>
             <div class="walk-controls-row">
                 <button id="btn-walk-back" class="btn-secondary walk-btn" onclick="walkStepBack()" title="Step Back (ArrowDown / S)">
                     ⬅ Step Back
@@ -1731,23 +1871,39 @@
                     </div>
                 ` : '';
 
+                const hasVideoWalk = !!(bldg.video_walk && bldg.video_walk.clips);
+                const videoBtnHtml = hasVideoWalk ? `
+                    <button onclick="launchVideoWalk('${bldg.name}', { floorIndex: 0 })" class="btn-secondary" style="width:auto; padding:4px 8px; font-size:10px; margin:0; background:#0f766e; color:#fff; border-color:#14b8a6;">
+                        🎬 Video Walk
+                    </button>
+                ` : '';
+
                 floorsHtml = `
                     <div style="margin-top: 10px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 8px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px; flex-wrap:wrap;">
                             <span style="font-size:11px; color:#1d4ed8; font-weight:700;">🏢 Indoor Floors &amp; Spaces</span>
-                            <button onclick="launchGoogleStreetView('${bldg.name}', 0)" class="btn-accent" style="width:auto; padding:4px 8px; font-size:10px; margin:0;">
-                                🚶 Street View
-                            </button>
+                            <div style="display:flex; gap:5px; align-items:center;">
+                                ${videoBtnHtml}
+                                <button onclick="launchGoogleStreetView('${bldg.name}', 0)" class="btn-accent" style="width:auto; padding:4px 8px; font-size:10px; margin:0;">
+                                    🚶 Street View
+                                </button>
+                            </div>
                         </div>
                         ${filterBarHtml}
                 `;
 
                 floors.forEach((flr, idx) => {
+                    const floorVideoLink = hasVideoWalk ? `
+                        <a href="javascript:void(0)" onclick="launchVideoWalk('${bldg.name}', { floorIndex: ${idx} })" style="font-size:10px; color:#0f766e; text-decoration:none; font-weight:700; margin-right:8px;">🎬 Video</a>
+                    ` : '';
                     floorsHtml += `
                         <div class="floor-card">
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                                 <span style="font-size:11px; font-weight:700; color:#334155;">${flr.level}</span>
-                                <a href="javascript:void(0)" onclick="launchGoogleStreetView('${bldg.name}', ${idx})" style="font-size:10px; color:#2563eb; text-decoration:none; font-weight:600;">Explore Floor →</a>
+                                <div>
+                                    ${floorVideoLink}
+                                    <a href="javascript:void(0)" onclick="launchGoogleStreetView('${bldg.name}', ${idx})" style="font-size:10px; color:#2563eb; text-decoration:none; font-weight:600;">Explore Floor →</a>
+                                </div>
                             </div>
                             <div style="display:flex; flex-wrap:wrap; gap:3px;">
                     `;
@@ -1757,8 +1913,11 @@
                         const isHighlighted = highlightRoomName && rm.name && rm.name.toLowerCase() === highlightRoomName.toLowerCase();
                         const statusSuffix = rm.status ? ` (${rm.status})` : '';
                         const capTitle = rm.capacity ? `Capacity: ${rm.capacity}` : (rm.category ? rm.category.toUpperCase() : 'Click to view floor');
+                        const rmClick = rm.video_clip
+                            ? `launchVideoWalk('${bldg.name}', { clipId: '${rm.video_clip}', time: ${Number(rm.video_time) || 0}, floorIndex: ${idx} })`
+                            : `launchGoogleStreetView('${bldg.name}', ${idx}, '${rm.sceneId || ''}')`;
                         floorsHtml += `
-                            <span class="room-chip ${meta.cls} ${isHighlighted ? 'room-highlight' : ''}" data-room-group="${meta.group}" onclick="launchGoogleStreetView('${bldg.name}', ${idx}, '${rm.sceneId || ''}')" title="${capTitle}">
+                            <span class="room-chip ${meta.cls} ${isHighlighted ? 'room-highlight' : ''}" data-room-group="${meta.group}" onclick="${rmClick}" title="${capTitle}">
                                 ${meta.icon} ${rm.name}${statusSuffix}
                             </span>
                         `;
@@ -1785,9 +1944,15 @@
                 ? floors.map(f => `<option value="${f.level}">${f.level}</option>`).join('')
                 : '<option value="Level 1">Level 1</option>';
 
+            const videoClipOptions = (bldg.video_walk && bldg.video_walk.clips)
+                ? `<optgroup label="🎬 Video Walkthrough Clips">` +
+                  Object.entries(bldg.video_walk.clips).map(([cid, c]) => `<option value="video:${cid}">🎬 ${cid} — ${c.title}</option>`).join('') +
+                  `</optgroup>`
+                : '';
+
             const uploadHtml = bldg.id ? `
                 <details class="upload-box">
-                    <summary style="font-size:11px; font-weight:700; color:#1d4ed8; cursor:pointer;">📤 Upload Building / Walk-In Photo</summary>
+                    <summary style="font-size:11px; font-weight:700; color:#1d4ed8; cursor:pointer;">📤 Upload Building Photo / Video</summary>
                     <form id="bldg-upload-form" onsubmit="submitBuildingUpload(event, '${bldg.id}')" style="margin-top:6px;">
                         <label>Floor Level</label>
                         <select id="upload-level">${floorOptions}</select>
@@ -1796,6 +1961,7 @@
                             <option value="exterior">🏛️ Complete Building Exterior (Outside View)</option>
                             <option value="entrance">🚪 Main Entrance (Replace Default)</option>
                             <option value="__new__">➕ Add New Walk-In Stop (Corridor / Room)</option>
+                            ${videoClipOptions}
                         </select>
                         <input id="upload-scene-title" type="text" placeholder="Stop Title (e.g. Main Corridor or Lab 101)" style="display:none; width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:11px; margin-top:4px;" />
                         <label>Room Name (optional)</label>
@@ -1808,8 +1974,8 @@
                             <input id="upload-is-360" type="checkbox" style="width:auto; margin:0;" />
                             <span>360° Equirectangular Panorama</span>
                         </label>
-                        <input id="upload-file" type="file" accept="image/*" required />
-                        <button type="submit" class="btn-accent" style="padding:7px;">Upload Photo</button>
+                        <input id="upload-file" type="file" accept="image/*,video/mp4,video/webm" required />
+                        <button type="submit" class="btn-accent" style="padding:7px;">Upload Media</button>
                         <div id="upload-status" style="font-size:10.5px; margin-top:4px; color:#475569;"></div>
                     </form>
                 </details>
@@ -1885,7 +2051,11 @@
             formData.append('file', fileInput.files[0]);
             formData.append('level', document.getElementById('upload-level').value);
             formData.append('room', document.getElementById('upload-room').value.trim());
-            formData.append('scene_id', sceneMode);
+            if (sceneMode.startsWith('video:')) {
+                formData.append('video_clip', sceneMode.slice(6));
+            } else {
+                formData.append('scene_id', sceneMode);
+            }
             if (sceneTitle) formData.append('scene_title', sceneTitle);
             formData.append('confirm_link', confirmLink ? 'true' : 'false');
             formData.append('is_360', document.getElementById('upload-is-360').checked ? 'true' : 'false');
@@ -2028,6 +2198,7 @@
             const bldg = buildingsData[buildingName] || currentActiveBuilding;
             if (!bldg) return;
 
+            stopVideoWalkMedia();
             currentActiveBuilding = bldg;
             currentActiveFloorIndex = floorIndex || 0;
             walkHistoryStack = [];
@@ -2040,6 +2211,10 @@
 
             document.getElementById('gmaps-place-title').innerText = bldg.name;
             document.getElementById('gmaps-place-sub').innerText = bldg.dept || 'Campus Facility';
+            const videoModeBtn = document.getElementById('btn-launch-video-mode');
+            if (videoModeBtn) {
+                videoModeBtn.style.display = (bldg.video_walk && bldg.video_walk.clips) ? 'inline-block' : 'none';
+            }
             
             // Render Elevator-Style Floor Switcher
             const floorDock = document.getElementById('gmaps-floor-dock');
@@ -2075,6 +2250,542 @@
         let cachedMaxTexSize = null;
         let floorLoadToken = 0;
         let activeBlobUrls = [];
+        let videoPlayerInitialized = false;
+
+        const videoWalkState = {
+            active: false,
+            clipId: null,
+            currentNodeId: null,
+            targetStopTime: null,
+            rafId: null,
+            backTimerId: null,
+            speedOptions: [1, 1.5, 2],
+            speedIdx: 0
+        };
+
+        function initVideoWalkPlayerOnce() {
+            if (videoPlayerInitialized) return;
+            const video = document.getElementById('streetview-video');
+            const scrubber = document.getElementById('sv-video-scrubber');
+            if (!video || !scrubber) return;
+            videoPlayerInitialized = true;
+
+            video.addEventListener('loadedmetadata', () => {
+                scrubber.max = Number.isFinite(video.duration) && video.duration > 0 ? video.duration.toFixed(1) : 100;
+                updateVideoTimeUI();
+            });
+
+            video.addEventListener('timeupdate', () => {
+                if (!videoWalkState.active) return;
+                updateVideoTimeUI();
+                updateVideoStopHighlight();
+            });
+
+            video.addEventListener('play', () => {
+                updateVideoPlayPauseBtn();
+                startVideoTargetWatcher();
+            });
+
+            video.addEventListener('pause', () => {
+                updateVideoPlayPauseBtn();
+                stopVideoTargetWatcher();
+                if (!videoWalkState.active) return;
+                const vw = currentActiveBuilding && currentActiveBuilding.video_walk;
+                const clip = vw && vw.clips && vw.clips[videoWalkState.clipId];
+                if (clip && video.duration && video.currentTime >= video.duration - 0.35 && clip.to_node) {
+                    videoWalkState.currentNodeId = clip.to_node;
+                    renderVideoBranches(clip.to_node);
+                }
+            });
+
+            video.addEventListener('ended', () => {
+                updateVideoPlayPauseBtn();
+                stopVideoTargetWatcher();
+                if (!videoWalkState.active) return;
+                const vw = currentActiveBuilding && currentActiveBuilding.video_walk;
+                const clip = vw && vw.clips && vw.clips[videoWalkState.clipId];
+                if (clip && clip.to_node) {
+                    videoWalkState.currentNodeId = clip.to_node;
+                    renderVideoBranches(clip.to_node);
+                }
+                updateVideoWalkControlsUI();
+            });
+
+            video.addEventListener('error', () => {
+                if (!videoWalkState.active) return;
+                const vw = currentActiveBuilding && currentActiveBuilding.video_walk;
+                const clip = vw && vw.clips && vw.clips[videoWalkState.clipId];
+                const banner = document.getElementById('sv-video-missing-banner');
+                const pathText = document.getElementById('sv-video-missing-path');
+                if (banner && pathText && clip) {
+                    pathText.innerHTML = `Expected transcoded video clip at:<br/><code>${clip.src}</code><br/><br/>Drop your <code>ffmpeg</code>-processed clip there or upload it from Building Details.`;
+                    banner.style.display = 'flex';
+                }
+            });
+
+            scrubber.addEventListener('input', () => {
+                if (!videoWalkState.active) return;
+                stopVideoStepTimers();
+                video.pause();
+                video.currentTime = parseFloat(scrubber.value) || 0;
+                videoWalkState.currentNodeId = null;
+                clearVideoBranches();
+                updateVideoTimeUI();
+                updateVideoStopHighlight();
+            });
+        }
+
+        function stopVideoTargetWatcher() {
+            if (videoWalkState.rafId) {
+                cancelAnimationFrame(videoWalkState.rafId);
+                videoWalkState.rafId = null;
+            }
+        }
+
+        function stopVideoStepTimers() {
+            stopVideoTargetWatcher();
+            if (videoWalkState.backTimerId) {
+                clearInterval(videoWalkState.backTimerId);
+                videoWalkState.backTimerId = null;
+            }
+            videoWalkState.targetStopTime = null;
+        }
+
+        function startVideoTargetWatcher() {
+            stopVideoTargetWatcher();
+            const tick = () => {
+                const video = document.getElementById('streetview-video');
+                if (!videoWalkState.active || !video || video.paused) {
+                    videoWalkState.rafId = null;
+                    return;
+                }
+                if (videoWalkState.targetStopTime !== null && video.currentTime >= videoWalkState.targetStopTime) {
+                    video.currentTime = videoWalkState.targetStopTime;
+                    video.pause();
+                    videoWalkState.targetStopTime = null;
+                    updateVideoStopHighlight();
+                    updateVideoWalkControlsUI();
+                    videoWalkState.rafId = null;
+                    return;
+                }
+                videoWalkState.rafId = requestAnimationFrame(tick);
+            };
+            videoWalkState.rafId = requestAnimationFrame(tick);
+        }
+
+        function stopVideoWalkMedia() {
+            stopVideoStepTimers();
+            videoWalkState.active = false;
+            videoWalkState.clipId = null;
+            videoWalkState.currentNodeId = null;
+            const video = document.getElementById('streetview-video');
+            if (video) {
+                video.pause();
+                video.removeAttribute('src');
+                video.load();
+            }
+            const videoContainer = document.getElementById('streetview-video-container');
+            const controlsBar = document.getElementById('video-walk-controls');
+            const missingBanner = document.getElementById('sv-video-missing-banner');
+            if (videoContainer) videoContainer.style.display = 'none';
+            if (controlsBar) controlsBar.style.display = 'none';
+            if (missingBanner) missingBanner.style.display = 'none';
+            clearVideoBranches();
+        }
+
+        function renderStreetViewFloorDock(floors, activeIdx) {
+            const floorDock = document.getElementById('gmaps-floor-dock');
+            if (!floorDock) return;
+            floorDock.innerHTML = '';
+            for (let i = floors.length - 1; i >= 0; i--) {
+                const flr = floors[i];
+                const btn = document.createElement('button');
+                btn.className = `gmaps-floor-btn ${i === activeIdx ? 'active' : ''}`;
+                btn.innerText = flr.level_code || (i === 0 ? 'G' : i);
+                btn.title = flr.level;
+                btn.onclick = () => switchGmapsFloor(i);
+                floorDock.appendChild(btn);
+            }
+        }
+
+        function highlightFloorDockButton(floorIdx) {
+            const buttons = document.querySelectorAll('.gmaps-floor-btn');
+            const floors = (currentActiveBuilding && currentActiveBuilding.floors) || [];
+            buttons.forEach((btn, idx) => {
+                const reverseIdx = floors.length - 1 - idx;
+                btn.classList.toggle('active', reverseIdx === floorIdx);
+            });
+        }
+
+        function launchVideoWalk(buildingName, opts = {}) {
+            const bldg = buildingsData[buildingName] || currentActiveBuilding;
+            if (!bldg || !bldg.video_walk || !bldg.video_walk.clips) {
+                launchGoogleStreetView(buildingName, opts.floorIndex || 0);
+                return;
+            }
+
+            initVideoWalkPlayerOnce();
+            stopVideoWalkMedia();
+            floorLoadToken++;
+            if (svViewer) {
+                try { svViewer.destroy(); } catch (e) {}
+                svViewer = null;
+            }
+
+            currentActiveBuilding = bldg;
+            const floors = bldg.floors || [];
+            currentActiveFloorIndex = typeof opts.floorIndex === 'number' ? opts.floorIndex : 0;
+            walkHistoryStack = [];
+
+            document.getElementById('gmaps-place-title').innerText = bldg.name;
+            document.getElementById('gmaps-place-sub').innerText = bldg.dept || 'Campus Facility';
+            renderStreetViewFloorDock(floors, currentActiveFloorIndex);
+
+            document.getElementById('streetview-panorama').style.display = 'none';
+            document.getElementById('streetview-flat-container').style.display = 'none';
+            document.getElementById('streetview-video-container').style.display = 'block';
+            document.getElementById('video-walk-controls').style.display = 'flex';
+            const videoModeBtn = document.getElementById('btn-launch-video-mode');
+            if (videoModeBtn) videoModeBtn.style.display = 'none';
+
+            const viewBtn = document.getElementById('btn-toggle-viewmode');
+            if (viewBtn) {
+                viewBtn.disabled = false;
+                viewBtn.innerText = '🖼️ Photo / 360°';
+                viewBtn.title = 'Switch back to Photo / 360° Street View';
+            }
+
+            videoWalkState.active = true;
+            document.getElementById('gmaps-streetview-wrapper').style.display = 'block';
+            initRadarMap();
+
+            const vw = bldg.video_walk;
+            if (opts.clipId && vw.clips[opts.clipId]) {
+                loadVideoClip(opts.clipId, Number(opts.time) || 0, !!opts.autoPlay);
+            } else if (opts.nodeId && vw.nodes && vw.nodes[opts.nodeId]) {
+                activateVideoNode(opts.nodeId);
+            } else if (opts.floorIndex !== undefined && vw.floor_default_nodes && vw.floor_default_nodes[String(opts.floorIndex)]) {
+                activateVideoNode(vw.floor_default_nodes[String(opts.floorIndex)]);
+            } else {
+                const startNode = vw.default_node;
+                if (startNode && vw.nodes && vw.nodes[startNode]) {
+                    activateVideoNode(startNode);
+                } else {
+                    const firstClipId = Object.keys(vw.clips)[0];
+                    if (firstClipId) loadVideoClip(firstClipId, 0, false);
+                }
+            }
+        }
+
+        function enterVideoWalkFromStreetView() {
+            if (!currentActiveBuilding || !currentActiveBuilding.video_walk) return;
+            launchVideoWalk(currentActiveBuilding.name, { floorIndex: currentActiveFloorIndex });
+        }
+
+        function exitVideoToPhotoMode() {
+            if (!currentActiveBuilding) return;
+            const flrIdx = currentActiveFloorIndex;
+            stopVideoWalkMedia();
+            const videoModeBtn = document.getElementById('btn-launch-video-mode');
+            if (videoModeBtn && currentActiveBuilding.video_walk) {
+                videoModeBtn.style.display = 'inline-block';
+            }
+            loadFloorScene(flrIdx);
+        }
+
+        function activateVideoNode(nodeId) {
+            const vw = currentActiveBuilding && currentActiveBuilding.video_walk;
+            const node = vw && vw.nodes && vw.nodes[nodeId];
+            if (!node) return;
+            videoWalkState.currentNodeId = nodeId;
+            if (typeof node.floor_index === 'number') {
+                currentActiveFloorIndex = node.floor_index;
+                highlightFloorDockButton(node.floor_index);
+            }
+            if (node.clip && vw.clips && vw.clips[node.clip]) {
+                loadVideoClip(node.clip, Number(node.time) || 0, false, nodeId);
+            } else {
+                renderVideoBranches(nodeId);
+                updateVideoWalkControlsUI();
+            }
+        }
+
+        function loadVideoClip(clipId, startTime = 0, autoPlayNext = false, pinnedNodeId = null) {
+            const vw = currentActiveBuilding && currentActiveBuilding.video_walk;
+            const clip = vw && vw.clips && vw.clips[clipId];
+            const video = document.getElementById('streetview-video');
+            if (!clip || !video) return;
+
+            stopVideoStepTimers();
+            const missingBanner = document.getElementById('sv-video-missing-banner');
+            if (missingBanner) missingBanner.style.display = 'none';
+
+            videoWalkState.clipId = clipId;
+            videoWalkState.currentNodeId = pinnedNodeId || (startTime <= 0.2 && clip.from_node ? clip.from_node : null);
+
+            if (typeof clip.floor_index === 'number') {
+                currentActiveFloorIndex = clip.floor_index;
+                highlightFloorDockButton(clip.floor_index);
+            }
+
+            document.getElementById('gmaps-place-scene').innerText = `🎬 ${clip.floor || 'Walkthrough'} • ${clip.title}`;
+
+            const fullSrc = formatImageUrl(clip.src);
+            const seekTarget = Math.max(0, Number(startTime) || 0);
+
+            const applyStartPosition = () => {
+                if (Number.isFinite(video.duration) && video.duration > 0) {
+                    video.currentTime = Math.min(seekTarget, Math.max(0, video.duration - 0.1));
+                } else {
+                    video.currentTime = seekTarget;
+                }
+                video.playbackRate = videoWalkState.speedOptions[videoWalkState.speedIdx] || 1;
+                updateVideoTimeUI();
+                updateVideoStopHighlight();
+                if (autoPlayNext) {
+                    videoWalkForward();
+                }
+            };
+
+            if (video.getAttribute('data-clip-id') === clipId && video.readyState >= 1) {
+                applyStartPosition();
+            } else {
+                video.setAttribute('data-clip-id', clipId);
+                video.src = fullSrc;
+                video.onloadedmetadata = () => {
+                    video.onloadedmetadata = null;
+                    applyStartPosition();
+                };
+            }
+
+            if (videoWalkState.currentNodeId) {
+                renderVideoBranches(videoWalkState.currentNodeId);
+            } else {
+                clearVideoBranches();
+            }
+            updateVideoWalkControlsUI();
+        }
+
+        function clearVideoBranches() {
+            const container = document.getElementById('sv-video-branches');
+            if (container) container.innerHTML = '';
+        }
+
+        function renderVideoBranches(nodeId) {
+            const container = document.getElementById('sv-video-branches');
+            const vw = currentActiveBuilding && currentActiveBuilding.video_walk;
+            const node = vw && vw.nodes && vw.nodes[nodeId];
+            if (!container || !node || !Array.isArray(node.branches)) {
+                clearVideoBranches();
+                return;
+            }
+            container.innerHTML = '';
+            node.branches.forEach((br) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `sv-video-branch-btn ${br.jump_node ? 'secondary' : ''}`;
+                btn.innerText = br.label;
+                btn.onclick = () => triggerVideoBranch(br);
+                container.appendChild(btn);
+            });
+        }
+
+        function triggerVideoBranch(br) {
+            if (!br) return;
+            clearVideoBranches();
+            if (br.clip) {
+                loadVideoClip(br.clip, 0, true, null);
+            } else if (br.jump_node) {
+                activateVideoNode(br.jump_node);
+            }
+        }
+
+        function updateVideoTimeUI() {
+            const video = document.getElementById('streetview-video');
+            const scrubber = document.getElementById('sv-video-scrubber');
+            const label = document.getElementById('sv-video-time');
+            if (!video || !scrubber || !label) return;
+            const cur = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+            const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
+            scrubber.value = cur.toFixed(1);
+            label.innerText = `${cur.toFixed(1)}s / ${dur.toFixed(1)}s`;
+        }
+
+        function updateVideoPlayPauseBtn() {
+            const video = document.getElementById('streetview-video');
+            const btn = document.getElementById('btn-video-playpause');
+            if (!video || !btn) return;
+            btn.innerText = video.paused ? '▶ Play' : '⏸ Pause';
+        }
+
+        function toggleVideoPlayPause() {
+            const video = document.getElementById('streetview-video');
+            if (!videoWalkState.active || !video) return;
+            stopVideoStepTimers();
+            clearVideoBranches();
+            if (video.paused) {
+                video.play().catch(() => {});
+            } else {
+                video.pause();
+            }
+        }
+
+        function cycleVideoSpeed() {
+            videoWalkState.speedIdx = (videoWalkState.speedIdx + 1) % videoWalkState.speedOptions.length;
+            const rate = videoWalkState.speedOptions[videoWalkState.speedIdx];
+            const video = document.getElementById('streetview-video');
+            const btn = document.getElementById('btn-video-speed');
+            if (video) video.playbackRate = rate;
+            if (btn) btn.innerText = `${rate}x`;
+        }
+
+        function markVideoTimestamp() {
+            const video = document.getElementById('streetview-video');
+            const clipId = videoWalkState.clipId;
+            if (!video || !clipId) return;
+            const timeVal = Number((video.currentTime || 0).toFixed(1));
+            const snippet = `"video_clip": "${clipId}", "video_time": ${timeVal}`;
+            console.log('[CampusMap Video Marker]', { video_clip: clipId, video_time: timeVal });
+            const btn = document.getElementById('btn-video-mark');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(snippet).catch(() => {});
+            }
+            if (btn) {
+                const orig = btn.innerText;
+                btn.innerText = `✓ ${timeVal}s`;
+                setTimeout(() => { btn.innerText = orig; }, 1400);
+            }
+        }
+
+        function updateVideoStopHighlight() {
+            const vw = currentActiveBuilding && currentActiveBuilding.video_walk;
+            const clip = vw && vw.clips && vw.clips[videoWalkState.clipId];
+            const video = document.getElementById('streetview-video');
+            const pills = document.querySelectorAll('#walk-scene-strip .walk-scene-pill');
+            if (!clip || !video || !pills.length) return;
+            const stops = (clip.stops || []).slice().sort((a, b) => a.time - b.time);
+            let activeIdx = 0;
+            stops.forEach((st, i) => {
+                if (video.currentTime + 0.35 >= st.time) activeIdx = i;
+            });
+            pills.forEach((p, i) => p.classList.toggle('active', i === activeIdx));
+        }
+
+        function updateVideoWalkControlsUI() {
+            const vw = currentActiveBuilding && currentActiveBuilding.video_walk;
+            const clip = vw && vw.clips && vw.clips[videoWalkState.clipId];
+            const strip = document.getElementById('walk-scene-strip');
+            const backBtn = document.getElementById('btn-walk-back');
+            const fwdBtn = document.getElementById('btn-walk-forward');
+            const video = document.getElementById('streetview-video');
+            if (!clip || !strip || !backBtn || !fwdBtn || !video) return;
+
+            const stops = (clip.stops || []).slice().sort((a, b) => a.time - b.time);
+            strip.innerHTML = '';
+            stops.forEach((st, idx) => {
+                const pill = document.createElement('button');
+                pill.className = 'walk-scene-pill';
+                pill.innerText = `${idx + 1}. ${st.label} (${st.time}s)`;
+                pill.onclick = () => {
+                    stopVideoStepTimers();
+                    video.pause();
+                    video.currentTime = st.time;
+                    clearVideoBranches();
+                    updateVideoTimeUI();
+                    updateVideoStopHighlight();
+                };
+                strip.appendChild(pill);
+            });
+            updateVideoStopHighlight();
+
+            const atStart = (video.currentTime || 0) <= 0.35;
+            backBtn.disabled = atStart && !clip.from_node;
+            backBtn.innerText = atStart && clip.from_node ? '↩ Return to Hub' : '⬅ Step Back';
+
+            const toNode = clip.to_node && vw.nodes && vw.nodes[clip.to_node];
+            const hasMoreStops = stops.some(st => st.time > (video.currentTime || 0) + 0.35);
+            const atClipEnd = Number.isFinite(video.duration) && video.duration > 0 && video.currentTime >= video.duration - 0.35;
+            if (atClipEnd && toNode && Array.isArray(toNode.branches) && toNode.branches.length > 0) {
+                fwdBtn.disabled = false;
+                fwdBtn.innerText = toNode.branches.length === 1 ? `⬆ ${toNode.branches[0].label}` : '🔀 Choose Direction Above';
+            } else if (hasMoreStops) {
+                const nextStop = stops.find(st => st.time > (video.currentTime || 0) + 0.35);
+                fwdBtn.disabled = false;
+                fwdBtn.innerText = `⬆ To: ${nextStop.label}`;
+            } else {
+                fwdBtn.disabled = false;
+                fwdBtn.innerText = '⬆ Walk Forward';
+            }
+        }
+
+        function videoWalkForward() {
+            const vw = currentActiveBuilding && currentActiveBuilding.video_walk;
+            const clip = vw && vw.clips && vw.clips[videoWalkState.clipId];
+            const video = document.getElementById('streetview-video');
+            if (!clip || !video) return;
+
+            stopVideoStepTimers();
+            clearVideoBranches();
+
+            const atEnd = Number.isFinite(video.duration) && video.duration > 0 && video.currentTime >= video.duration - 0.35;
+            if (atEnd && clip.to_node && vw.nodes && vw.nodes[clip.to_node]) {
+                const node = vw.nodes[clip.to_node];
+                if (Array.isArray(node.branches) && node.branches.length === 1) {
+                    triggerVideoBranch(node.branches[0]);
+                } else {
+                    renderVideoBranches(clip.to_node);
+                }
+                return;
+            }
+
+            const stops = (clip.stops || []).slice().sort((a, b) => a.time - b.time);
+            const nextStop = stops.find(st => st.time > video.currentTime + 0.35);
+            if (nextStop) {
+                videoWalkState.targetStopTime = nextStop.time;
+            } else {
+                videoWalkState.targetStopTime = null;
+            }
+            video.playbackRate = videoWalkState.speedOptions[videoWalkState.speedIdx] || 1;
+            video.play().catch(() => {});
+            updateVideoWalkControlsUI();
+        }
+
+        function videoWalkBack() {
+            const vw = currentActiveBuilding && currentActiveBuilding.video_walk;
+            const clip = vw && vw.clips && vw.clips[videoWalkState.clipId];
+            const video = document.getElementById('streetview-video');
+            if (!clip || !video) return;
+
+            stopVideoStepTimers();
+            video.pause();
+            clearVideoBranches();
+
+            if (video.currentTime <= 0.35) {
+                if (clip.from_node && vw.nodes && vw.nodes[clip.from_node]) {
+                    activateVideoNode(clip.from_node);
+                }
+                return;
+            }
+
+            const stops = (clip.stops || []).slice().sort((a, b) => a.time - b.time);
+            const prevStops = stops.filter(st => st.time < video.currentTime - 0.35);
+            const targetTime = prevStops.length ? prevStops[prevStops.length - 1].time : 0;
+
+            videoWalkState.backTimerId = setInterval(() => {
+                const nextT = Math.max(targetTime, video.currentTime - 0.25);
+                video.currentTime = nextT;
+                updateVideoTimeUI();
+                updateVideoStopHighlight();
+                if (nextT <= targetTime + 0.01) {
+                    clearInterval(videoWalkState.backTimerId);
+                    videoWalkState.backTimerId = null;
+                    if (nextT <= 0.05 && clip.from_node && vw.nodes && vw.nodes[clip.from_node]) {
+                        renderVideoBranches(clip.from_node);
+                    }
+                    updateVideoWalkControlsUI();
+                }
+            }, 75);
+        }
 
         function revokeActiveBlobUrls() {
             activeBlobUrls.forEach(u => {
@@ -2163,6 +2874,10 @@
         }
 
         function toggleProjectionMode() {
+            if (videoWalkState.active) {
+                exitVideoToPhotoMode();
+                return;
+            }
             if (!currentSceneSupports360 && isFlatMode) return;
             setFlatMode(!isFlatMode);
         }
@@ -2283,6 +2998,10 @@
         }
 
         function walkStepForward() {
+            if (videoWalkState.active) {
+                videoWalkForward();
+                return;
+            }
             const target = getForwardStepTarget();
             if (!target) return;
             if (target.floorIdx !== undefined) {
@@ -2294,6 +3013,10 @@
         }
 
         function walkStepBack() {
+            if (videoWalkState.active) {
+                videoWalkBack();
+                return;
+            }
             if (walkHistoryStack.length > 0) {
                 const prev = walkHistoryStack.pop();
                 if (prev.floorIdx !== currentActiveFloorIndex) {
@@ -2487,14 +3210,21 @@
         })();
 
         function switchGmapsFloor(floorIdx, specificSceneId, resetHistory = true) {
+            if (videoWalkState.active) {
+                currentActiveFloorIndex = floorIdx;
+                highlightFloorDockButton(floorIdx);
+                const vw = currentActiveBuilding && currentActiveBuilding.video_walk;
+                const mappedNode = vw && vw.floor_default_nodes && vw.floor_default_nodes[String(floorIdx)];
+                if (mappedNode && vw.nodes && vw.nodes[mappedNode]) {
+                    activateVideoNode(mappedNode);
+                    return;
+                }
+                exitVideoToPhotoMode();
+                return;
+            }
             if (resetHistory) walkHistoryStack = [];
             currentActiveFloorIndex = floorIdx;
-            const buttons = document.querySelectorAll('.gmaps-floor-btn');
-            const floors = currentActiveBuilding.floors || [];
-            buttons.forEach((btn, idx) => {
-                const reverseIdx = floors.length - 1 - idx;
-                btn.classList.toggle('active', reverseIdx === floorIdx);
-            });
+            highlightFloorDockButton(floorIdx);
             loadFloorScene(floorIdx, specificSceneId);
         }
 
@@ -2585,6 +3315,7 @@
 
         function exitStreetView() {
             document.getElementById('gmaps-streetview-wrapper').style.display = 'none';
+            stopVideoWalkMedia();
             floorLoadToken++;
             walkHistoryStack = [];
             revokeActiveBlobUrls();
@@ -3083,7 +3814,7 @@
         }
 
         const ALLOWED_UI_ACTIONS = new Set([
-            'draw_route', 'open_building', 'pan_to', 'launch_streetview', 'start_live_nav', 'start_test_walk'
+            'draw_route', 'open_building', 'pan_to', 'launch_streetview', 'launch_video_walk', 'start_live_nav', 'start_test_walk'
         ]);
 
         function isValidCoordPair(pt) {
@@ -3154,6 +3885,13 @@
                 map.setView([act.lat, act.lng], act.zoom || 18, { animate: true });
             } else if (act.type === 'launch_streetview') {
                 launchGoogleStreetView(act.building_name, act.floor_index || 0, act.scene_id || '');
+            } else if (act.type === 'launch_video_walk') {
+                launchVideoWalk(act.building_name, {
+                    clipId: act.video_clip || '',
+                    time: typeof act.video_time === 'number' ? act.video_time : 0,
+                    floorIndex: typeof act.floor_index === 'number' ? act.floor_index : undefined,
+                    nodeId: act.node_id || ''
+                });
             } else if (act.type === 'start_live_nav') {
                 startLiveNavigation();
             } else if (act.type === 'start_test_walk') {
@@ -3231,6 +3969,9 @@
                 } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
                     e.preventDefault();
                     walkStepBack();
+                } else if (e.key === ' ' && videoWalkState.active) {
+                    e.preventDefault();
+                    toggleVideoPlayPause();
                 }
             }
         });

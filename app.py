@@ -11,8 +11,10 @@ from agent_navigator import AgentNavigator
 
 app = Flask(__name__, static_folder='static')
 app.json.sort_keys = False
-MAX_UPLOAD_BYTES = 15 * 1024 * 1024  # 15 MB upload limit
-app.config['MAX_CONTENT_LENGTH'] = MAX_UPLOAD_BYTES
+MAX_IMAGE_BYTES = 15 * 1024 * 1024  # 15 MB image upload limit
+MAX_VIDEO_BYTES = 80 * 1024 * 1024  # 80 MB walkthrough video upload limit
+MAX_UPLOAD_BYTES = MAX_IMAGE_BYTES
+app.config['MAX_CONTENT_LENGTH'] = MAX_VIDEO_BYTES
 CORS(app)
 
 DATA_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -39,7 +41,9 @@ _load_dotenv()
 CAMPUS_DATA_PATH = os.path.join(DATA_DIR, 'campus_data.json')
 BUILDINGS_DATA_PATH = os.path.join(DATA_DIR, 'campus_buildings.json')
 UPLOAD_FOLDER = os.path.join(DATA_DIR, 'static', 'streetview')
-ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'webp', 'gif'}
+ALLOWED_IMAGE_EXTENSIONS = {'png', 'jpg', 'jpeg', 'webp', 'gif'}
+ALLOWED_VIDEO_EXTENSIONS = {'mp4', 'webm'}
+ALLOWED_EXTENSIONS = ALLOWED_IMAGE_EXTENSIONS | ALLOWED_VIDEO_EXTENSIONS
 
 
 def is_valid_image_bytes(header: bytes, ext: str) -> bool:
@@ -57,11 +61,22 @@ def is_valid_image_bytes(header: bytes, ext: str) -> bool:
     return False
 
 
+def is_valid_video_bytes(header: bytes, ext: str) -> bool:
+    """Validate walkthrough video magic bytes for MP4 and WebM uploads."""
+    if not header or len(header) < 8:
+        return False
+    if ext == 'mp4':
+        return header[4:8] == b'ftyp'
+    if ext == 'webm':
+        return header.startswith(b'\x1a\x45\xdf\xa3')
+    return False
+
+
 @app.errorhandler(413)
 def handle_file_too_large(_err):
     return jsonify({
         "status": "error",
-        "message": f"Uploaded file exceeds maximum allowed size of {MAX_UPLOAD_BYTES // (1024 * 1024)} MB"
+        "message": f"Uploaded file exceeds maximum allowed size of {MAX_VIDEO_BYTES // (1024 * 1024)} MB"
     }), 413
 
 # -------------------------------------------------------------
@@ -367,7 +382,8 @@ def serve_static_media(filename):
             filename = alt_filename
             full_path = alt_full_path
 
-    response = send_from_directory(app.static_folder, filename)
+    response = send_from_directory(app.static_folder, filename, conditional=True)
+    response.headers['Accept-Ranges'] = 'bytes'
     response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
     response.headers['Pragma'] = 'no-cache'
     response.headers['Expires'] = '0'
@@ -475,9 +491,10 @@ def get_building_detail(identifier):
 @app.route('/api/buildings/<building_id>/upload', methods=['POST'])
 def upload_building_image(building_id):
     """
-    Upload real photos for a specific floor or room in a building.
-    Supports regular wide photos and 360 equirectangular panoramas.
+    Upload real photos or walkthrough videos for a building/floor.
+    Supports regular wide photos, 360 equirectangular panoramas, and MP4/WebM video clips.
     """
+    global buildings_db
     if 'file' not in request.files:
         return jsonify({"status": "error", "message": "No file part in request"}), 400
 
@@ -497,14 +514,20 @@ def upload_building_image(building_id):
     if ext not in ALLOWED_EXTENSIONS:
         return jsonify({"status": "error", "message": "Allowed extensions: " + ", ".join(sorted(ALLOWED_EXTENSIONS))}), 400
 
-    # Read and validate image magic bytes + size limit
-    file_bytes = file.stream.read(MAX_UPLOAD_BYTES + 1)
-    if len(file_bytes) > MAX_UPLOAD_BYTES:
-        return jsonify({"status": "error", "message": f"File exceeds {MAX_UPLOAD_BYTES // (1024 * 1024)} MB limit"}), 413
-    if not is_valid_image_bytes(file_bytes[:16], ext):
+    is_video = ext in ALLOWED_VIDEO_EXTENSIONS
+    size_limit = MAX_VIDEO_BYTES if is_video else MAX_IMAGE_BYTES
+
+    # Read and validate file magic bytes + size limit
+    file_bytes = file.stream.read(size_limit + 1)
+    if len(file_bytes) > size_limit:
+        return jsonify({"status": "error", "message": f"File exceeds {size_limit // (1024 * 1024)} MB limit"}), 413
+    if is_video:
+        if not is_valid_video_bytes(file_bytes[:16], ext):
+            return jsonify({"status": "error", "message": "Invalid video file content (magic bytes do not match extension)"}), 400
+    elif not is_valid_image_bytes(file_bytes[:16], ext):
         return jsonify({"status": "error", "message": "Invalid image file content (magic bytes do not match extension)"}), 400
 
-    # Validate target building and floor before storing file
+    # Validate target building before storing file
     buildings = load_buildings_data()
     target_bldg = None
     for name, b in buildings.items():
@@ -514,6 +537,36 @@ def upload_building_image(building_id):
 
     if not target_bldg:
         return jsonify({"status": "error", "message": f"Building '{building_id}' not found"}), 404
+
+    safe_bldg_slug = secure_filename(building_id.lower()) or 'building'
+    orig_safe = secure_filename(file.filename) or f"upload.{ext}"
+
+    if is_video:
+        video_dir = os.path.join(UPLOAD_FOLDER, safe_bldg_slug, 'videos')
+        os.makedirs(video_dir, exist_ok=True)
+        clip_id = request.form.get('video_clip', '').strip()
+        safe_clip_id = secure_filename(clip_id)
+        filename = f"{safe_clip_id}.{ext}" if safe_clip_id else f"{uuid.uuid4().hex[:8]}_{orig_safe}"
+        save_path = os.path.join(video_dir, filename)
+        with open(save_path, 'wb') as out_f:
+            out_f.write(file_bytes)
+        relative_url = f"/static/streetview/{safe_bldg_slug}/videos/{filename}"
+
+        video_walk = target_bldg.get('video_walk')
+        if isinstance(video_walk, dict) and clip_id and clip_id in video_walk.get('clips', {}):
+            video_walk['clips'][clip_id]['src'] = relative_url
+            with open(BUILDINGS_DATA_PATH, 'w', encoding='utf-8') as f:
+                json.dump(buildings, f, indent=2)
+            buildings_db = buildings
+            agent_navigator.buildings_db = buildings
+
+        return jsonify({
+            "status": "success",
+            "message": "Video uploaded successfully",
+            "video_url": relative_url,
+            "is_video": True,
+            "clip_id": clip_id,
+        })
 
     target_flr = None
     for flr in target_bldg.get('floors', []):
@@ -526,12 +579,10 @@ def upload_building_image(building_id):
 
     # Save file with collision-safe generated storage name into static/streetview/<building_id>/<level_slug>/
     level_slug = level.lower().replace(' ', '_')
-    safe_bldg_slug = secure_filename(building_id.lower()) or 'building'
     safe_lvl_slug = secure_filename(level_slug) or 'floor'
     target_dir = os.path.join(UPLOAD_FOLDER, safe_bldg_slug, safe_lvl_slug)
     os.makedirs(target_dir, exist_ok=True)
 
-    orig_safe = secure_filename(file.filename) or f"upload.{ext}"
     filename = f"{uuid.uuid4().hex[:8]}_{orig_safe}"
     save_path = os.path.join(target_dir, filename)
     with open(save_path, 'wb') as out_f:
@@ -626,7 +677,6 @@ def upload_building_image(building_id):
 
     with open(BUILDINGS_DATA_PATH, 'w', encoding='utf-8') as f:
         json.dump(buildings, f, indent=2)
-    global buildings_db
     buildings_db = buildings
     agent_navigator.buildings_db = buildings
 
