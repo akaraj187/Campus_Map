@@ -287,6 +287,76 @@
         .room-chip:hover { transform: scale(1.03); }
         .room-available { background: rgba(16, 185, 129, 0.12); color: #059669; border: 1px solid rgba(16, 185, 129, 0.3); }
         .room-busy { background: rgba(239, 68, 68, 0.12); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .room-neutral { background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; }
+        .room-cat-lab { background: rgba(14, 165, 233, 0.10); color: #0369a1; border: 1px solid rgba(14, 165, 233, 0.3); }
+        .room-cat-classroom { background: rgba(79, 70, 229, 0.10); color: #4338ca; border: 1px solid rgba(79, 70, 229, 0.28); }
+        .room-cat-office, .room-cat-cabin { background: rgba(217, 119, 6, 0.10); color: #b45309; border: 1px solid rgba(217, 119, 6, 0.28); }
+        .room-cat-research { background: rgba(124, 58, 237, 0.10); color: #6d28d9; border: 1px solid rgba(124, 58, 237, 0.28); }
+        .room-cat-auditorium, .room-cat-library { background: rgba(219, 39, 119, 0.10); color: #be185d; border: 1px solid rgba(219, 39, 119, 0.28); }
+        .room-chip.room-highlight {
+            box-shadow: 0 0 0 2px #2563eb;
+            background: #dbeafe;
+            color: #1e3a8a;
+        }
+        .room-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 6px;
+        }
+        .room-filter-btn {
+            width: auto;
+            margin: 0;
+            padding: 2px 7px;
+            font-size: 9.5px;
+            font-weight: 700;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+        .room-filter-btn.active {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+        .campus-search-wrap {
+            position: relative;
+            margin-bottom: 8px;
+        }
+        #campus-search-input {
+            width: 100%;
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 11.5px;
+            background: #ffffff;
+            color: #0f172a;
+            outline: none;
+        }
+        #campus-search-input:focus { border-color: #2563eb; }
+        #campus-search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            max-height: 220px;
+            overflow-y: auto;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+            z-index: 1200;
+            display: none;
+            margin-top: 3px;
+        }
+        .search-result-item {
+            padding: 7px 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 11px;
+        }
+        .search-result-item:hover { background: #eff6ff; }
 
         /* -------------------------------------------------------------
            Google Maps Street View Experience UI
@@ -1012,6 +1082,11 @@
             <span>CampusMap</span>
             <span style="font-size: 9px; padding: 2px 6px; background: #dbeafe; color: #1d4ed8; border-radius: 4px;">KLE Tech</span>
         </h3>
+
+        <div class="campus-search-wrap">
+            <input id="campus-search-input" type="text" placeholder="🔍 Search building, lab, room, cabin..." oninput="handleCampusSearch(this.value)" autocomplete="off" />
+            <div id="campus-search-results"></div>
+        </div>
         
         <label>Navigation Mode</label>
         <div class="routing-mode-selector">
@@ -1541,7 +1616,102 @@
             return `${API_BASE}${clean}`;
         }
 
-        function openBuildingDetails(bldg, geoName, nearestDistMeters) {
+        function getRoomCategoryMeta(rm) {
+            const cat = (rm.category || '').toLowerCase();
+            if (cat === 'lab') return { icon: '🔬', cls: 'room-cat-lab', group: 'lab' };
+            if (cat === 'classroom') return { icon: '🏫', cls: 'room-cat-classroom', group: 'classroom' };
+            if (cat === 'cabin' || cat === 'office') return { icon: '👤', cls: `room-cat-${cat}`, group: 'office' };
+            if (cat === 'research') return { icon: '🧪', cls: 'room-cat-research', group: 'research' };
+            if (cat === 'auditorium') return { icon: '🎤', cls: 'room-cat-auditorium', group: 'other' };
+            if (cat === 'library') return { icon: '📚', cls: 'room-cat-library', group: 'other' };
+            if (rm.status) {
+                return {
+                    icon: rm.status === 'Available' ? '🟢' : '🔴',
+                    cls: rm.status === 'Available' ? 'room-available' : 'room-busy',
+                    group: 'other'
+                };
+            }
+            return { icon: '🚪', cls: 'room-neutral', group: 'other' };
+        }
+
+        function filterBuildingRooms(groupName, btnElem) {
+            document.querySelectorAll('.room-filter-btn').forEach(b => b.classList.remove('active'));
+            if (btnElem) btnElem.classList.add('active');
+            document.querySelectorAll('#building-details-panel .room-chip').forEach(chip => {
+                const g = chip.getAttribute('data-room-group') || 'other';
+                chip.style.display = (groupName === 'all' || g === groupName) ? 'inline-flex' : 'none';
+            });
+        }
+
+        function handleCampusSearch(rawQuery) {
+            const box = document.getElementById('campus-search-results');
+            if (!box) return;
+            const q = (rawQuery || '').trim().toLowerCase();
+            if (q.length < 2) {
+                box.style.display = 'none';
+                box.innerHTML = '';
+                return;
+            }
+
+            const hits = [];
+            Object.values(buildingsData).forEach(b => {
+                const bText = `${b.name || ''} ${b.dept || ''} ${(b.aliases || []).join(' ')}`.toLowerCase();
+                if (bText.includes(q)) {
+                    hits.push({
+                        kind: 'building',
+                        title: b.name,
+                        sub: b.dept || b.type || 'Campus Building',
+                        building: b
+                    });
+                }
+                (b.floors || []).forEach((flr, fIdx) => {
+                    (flr.rooms || []).forEach(rm => {
+                        if ((rm.name || '').toLowerCase().includes(q)) {
+                            const meta = getRoomCategoryMeta(rm);
+                            hits.push({
+                                kind: 'room',
+                                title: `${meta.icon} ${rm.name}`,
+                                sub: `${b.name} • ${flr.level}`,
+                                building: b,
+                                floorIndex: fIdx,
+                                sceneId: rm.sceneId || '',
+                                roomName: rm.name
+                            });
+                        }
+                    });
+                });
+            });
+
+            if (hits.length === 0) {
+                box.innerHTML = '<div class="search-result-item" style="color:#64748b;">No matching building, lab, or room found.</div>';
+                box.style.display = 'block';
+                return;
+            }
+
+            box.innerHTML = '';
+            hits.slice(0, 10).forEach(hit => {
+                const item = document.createElement('div');
+                item.className = 'search-result-item';
+                item.innerHTML = `<div style="font-weight:700; color:#0f172a;">${escapeHtml(hit.title)}</div><div style="font-size:10px; color:#64748b;">${escapeHtml(hit.sub)}</div>`;
+                item.onclick = () => {
+                    box.style.display = 'none';
+                    document.getElementById('campus-search-input').value = hit.roomName || hit.building.name;
+                    const entry = buildingLayersByName[(hit.building.name || '').toLowerCase()];
+                    if (entry && entry.feature && entry.feature.properties && entry.feature.properties.centroid_lat) {
+                        map.setView([entry.feature.properties.centroid_lat, entry.feature.properties.centroid_lng], 18, { animate: true });
+                    }
+                    const dstSel = document.getElementById('destSelect');
+                    if (dstSel && [...dstSel.options].some(o => o.value === hit.building.name)) {
+                        dstSel.value = hit.building.name;
+                    }
+                    openBuildingDetails(hit.building, entry ? entry.feature.properties.name : hit.building.name, null, hit.roomName || null);
+                };
+                box.appendChild(item);
+            });
+            box.style.display = 'block';
+        }
+
+        function openBuildingDetails(bldg, geoName, nearestDistMeters, highlightRoomName) {
             currentActiveBuilding = bldg;
             const panel = document.getElementById('building-details-panel');
             const content = document.getElementById('building-details-content');
@@ -1550,14 +1720,26 @@
             let floorsHtml = '';
             const floors = bldg.floors || [];
             if (floors.length > 0) {
+                const totalRooms = floors.reduce((acc, flr) => acc + (flr.rooms || []).length, 0);
+                const filterBarHtml = totalRooms > 6 ? `
+                    <div class="room-filter-bar">
+                        <button type="button" class="room-filter-btn active" onclick="filterBuildingRooms('all', this)">All (${totalRooms})</button>
+                        <button type="button" class="room-filter-btn" onclick="filterBuildingRooms('lab', this)">🔬 Labs</button>
+                        <button type="button" class="room-filter-btn" onclick="filterBuildingRooms('classroom', this)">🏫 Classrooms</button>
+                        <button type="button" class="room-filter-btn" onclick="filterBuildingRooms('office', this)">👤 Offices &amp; Cabins</button>
+                        <button type="button" class="room-filter-btn" onclick="filterBuildingRooms('research', this)">🧪 Research</button>
+                    </div>
+                ` : '';
+
                 floorsHtml = `
                     <div style="margin-top: 10px; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 8px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                            <span style="font-size:11px; color:#1d4ed8; font-weight:700;">🏢 Indoor Floors & Rooms</span>
+                            <span style="font-size:11px; color:#1d4ed8; font-weight:700;">🏢 Indoor Floors &amp; Spaces</span>
                             <button onclick="launchGoogleStreetView('${bldg.name}', 0)" class="btn-accent" style="width:auto; padding:4px 8px; font-size:10px; margin:0;">
                                 🚶 Street View
                             </button>
                         </div>
+                        ${filterBarHtml}
                 `;
 
                 floors.forEach((flr, idx) => {
@@ -1571,10 +1753,13 @@
                     `;
 
                     (flr.rooms || []).forEach(rm => {
-                        const statusClass = rm.status === 'Available' ? 'room-available' : 'room-busy';
+                        const meta = getRoomCategoryMeta(rm);
+                        const isHighlighted = highlightRoomName && rm.name && rm.name.toLowerCase() === highlightRoomName.toLowerCase();
+                        const statusSuffix = rm.status ? ` (${rm.status})` : '';
+                        const capTitle = rm.capacity ? `Capacity: ${rm.capacity}` : (rm.category ? rm.category.toUpperCase() : 'Click to view floor');
                         floorsHtml += `
-                            <span class="room-chip ${statusClass}" onclick="launchGoogleStreetView('${bldg.name}', ${idx}, '${rm.sceneId || ''}')" title="Capacity: ${rm.capacity}">
-                                ${rm.name} (${rm.status})
+                            <span class="room-chip ${meta.cls} ${isHighlighted ? 'room-highlight' : ''}" data-room-group="${meta.group}" onclick="launchGoogleStreetView('${bldg.name}', ${idx}, '${rm.sceneId || ''}')" title="${capTitle}">
+                                ${meta.icon} ${rm.name}${statusSuffix}
                             </span>
                         `;
                     });
@@ -1887,6 +2072,65 @@
         let currentSceneId = '';
         let walkHistoryStack = [];
         let radarYawInterval = null;
+        let cachedMaxTexSize = null;
+        let floorLoadToken = 0;
+        let activeBlobUrls = [];
+
+        function revokeActiveBlobUrls() {
+            activeBlobUrls.forEach(u => {
+                try { URL.revokeObjectURL(u); } catch (e) {}
+            });
+            activeBlobUrls = [];
+        }
+
+        function getMaxWebGLTextureSize() {
+            if (cachedMaxTexSize) return cachedMaxTexSize;
+            try {
+                const canvas = document.createElement('canvas');
+                const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+                if (gl) {
+                    cachedMaxTexSize = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096;
+                    return cachedMaxTexSize;
+                }
+            } catch (e) {}
+            cachedMaxTexSize = 4096;
+            return cachedMaxTexSize;
+        }
+
+        function scaleImageForWebGL(img, maxTex) {
+            return new Promise((resolve) => {
+                const w = img.naturalWidth;
+                const h = img.naturalHeight;
+                if (!w || !h || (w <= maxTex && h <= maxTex)) {
+                    resolve(img.src);
+                    return;
+                }
+                const scale = Math.min(maxTex / w, maxTex / h);
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(w * scale);
+                canvas.height = Math.round(h * scale);
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                canvas.toBlob((blob) => {
+                    if (!blob) {
+                        resolve(img.src);
+                        return;
+                    }
+                    const blobUrl = URL.createObjectURL(blob);
+                    activeBlobUrls.push(blobUrl);
+                    resolve(blobUrl);
+                }, 'image/jpeg', 0.9);
+            });
+        }
+
+        function probeImageMeta(url) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve({ ok: true, img, width: img.naturalWidth, height: img.naturalHeight });
+                img.onerror = () => resolve({ ok: false, img: null, width: 0, height: 0 });
+                img.src = url;
+            });
+        }
 
         function setFlatMode(flat) {
             isFlatMode = !!flat;
@@ -1896,10 +2140,10 @@
             const flatImg = document.getElementById('streetview-flat-img');
 
             btn.disabled = !currentSceneSupports360;
-            btn.title = currentSceneSupports360 ? 'Switch between 360° Sphere and Walk Photo' : 'Current photo is non-360° perspective/wide format';
+            btn.title = currentSceneSupports360 ? 'Switch between Interactive Panorama and Walk Photo' : 'Standard photo view';
 
             if (isFlatMode) {
-                btn.innerText = currentSceneSupports360 ? '🌐 360° Sphere' : '🖼️ 2D Walk Photo';
+                btn.innerText = currentSceneSupports360 ? '🌐 Panorama / 360°' : '🖼️ 2D Walk Photo';
                 panoElem.style.display = 'none';
                 flatElem.style.display = 'flex';
                 flatImg.src = currentScenePanoramaUrl;
@@ -1908,6 +2152,13 @@
                 btn.innerText = '🖼️ Walk Photo';
                 flatElem.style.display = 'none';
                 panoElem.style.display = 'block';
+                if (!svViewer && currentSceneId) {
+                    mountPannellumAtScene(currentSceneId);
+                } else if (svViewer) {
+                    try {
+                        if (svViewer.resize) svViewer.resize();
+                    } catch (e) {}
+                }
             }
         }
 
@@ -2071,50 +2322,147 @@
                 flatImg.classList.add('step-transition');
                 setTimeout(() => flatImg.classList.remove('step-transition'), 260);
             }
-            if (svViewer && !isFlatMode) {
-                try {
-                    svViewer.loadScene(targetSceneId);
-                    return;
-                } catch (e) {}
-            }
             applyActiveSceneState(targetSceneId);
         }
 
-        function applyActiveSceneState(sceneId) {
+        function mountPannellumAtScene(sceneId) {
+            const sc = currentFloorScenes[sceneId];
+            if (!sc || !sc._supportsPano) return;
+
+            if (svViewer) {
+                try { svViewer.destroy(); } catch (e) {}
+                svViewer = null;
+            }
+
+            // Build clean Pannellum scenes dictionary without internal metadata keys
+            const pScenes = {};
+            for (const [k, v] of Object.entries(currentFloorScenes)) {
+                const entry = {
+                    type: 'equirectangular',
+                    title: v.title,
+                    panorama: v._viewerPanorama || v.panorama,
+                    hotSpots: v._panoHotSpots || v.hotSpots || []
+                };
+                if (v._panoParams) {
+                    Object.assign(entry, v._panoParams);
+                }
+                pScenes[k] = entry;
+            }
+
+            svViewer = pannellum.viewer('streetview-panorama', {
+                default: {
+                    firstScene: sceneId,
+                    sceneFadeDuration: 500,
+                    autoLoad: true,
+                    compass: false,
+                    showControls: true
+                },
+                scenes: pScenes
+            });
+
+            svViewer.on('error', () => {
+                setFlatMode(true);
+            });
+
+            svViewer.on('scenechange', function(newSceneId) {
+                if (newSceneId !== currentSceneId) {
+                    const top = walkHistoryStack[walkHistoryStack.length - 1];
+                    if (!top || top.sceneId !== currentSceneId) {
+                        walkHistoryStack.push({ floorIdx: currentActiveFloorIndex, sceneId: currentSceneId });
+                    }
+                    applyActiveSceneState(newSceneId);
+                }
+            });
+        }
+
+        async function applyActiveSceneState(sceneId) {
             const floor = (currentActiveBuilding.floors || [])[currentActiveFloorIndex];
             const sc = currentFloorScenes[sceneId];
             if (!floor || !sc) return;
 
+            const myToken = ++floorLoadToken;
             currentSceneId = sceneId;
             document.getElementById('gmaps-place-scene').innerText = `${floor.level} • ${sc.title || sceneId}`;
-            currentScenePanoramaUrl = sc.panorama;
-            const flatImg = document.getElementById('streetview-flat-img');
-            flatImg.src = currentScenePanoramaUrl;
+            currentScenePanoramaUrl = sc._rawPanorama || sc.panorama;
             updateWalkControlsUI();
-            renderFlatHotspots();
 
-            // Auto-select Walk Photo for standard photos & wide phone panoramas; 360 Sphere for ~2:1 equirectangular
             const scroller = document.getElementById('streetview-flat-scroller');
             if (scroller) scroller.classList.remove('pano-wide');
 
-            const probe = new Image();
-            probe.onload = () => {
-                const ratio = (probe.naturalWidth && probe.naturalHeight) ? (probe.naturalWidth / probe.naturalHeight) : 1.5;
-                const isEquirect = (sc.is_360 === true) || (sc.is_360 !== false && ratio >= 1.85 && ratio <= 2.15);
-                currentSceneSupports360 = isEquirect;
-                if (isEquirect) {
-                    setFlatMode(false);
+            // Immediately show the photo in Walk Photo container so user never sees a blank screen while probing
+            currentSceneSupports360 = false;
+            setFlatMode(true);
+
+            // Probe scene dimensions on demand (uses browser cache after first fetch)
+            if (sc._probed === undefined) {
+                const meta = await probeImageMeta(currentScenePanoramaUrl);
+                if (myToken !== floorLoadToken) return;
+
+                const ratio = (meta.width && meta.height) ? (meta.width / meta.height) : 1.5;
+                const isFull360 = (sc.is_360 === true) || (sc.is_360 !== false && ratio >= 1.85 && ratio <= 2.15);
+                const isPartialPano = !isFull360 && ratio >= 1.85;
+                sc._ratio = ratio;
+                sc._supportsPano = isFull360 || isPartialPano;
+
+                if (sc._supportsPano && meta.ok) {
+                    const maxTex = getMaxWebGLTextureSize();
+                    sc._viewerPanorama = await scaleImageForWebGL(meta.img, maxTex);
+                    if (myToken !== floorLoadToken) return;
                 } else {
-                    if (scroller && ratio > 2.05) {
-                        scroller.classList.add('pano-wide');
-                        requestAnimationFrame(() => {
-                            scroller.scrollLeft = Math.max(0, (scroller.scrollWidth - scroller.clientWidth) / 2);
-                        });
-                    }
-                    setFlatMode(true);
+                    sc._viewerPanorama = currentScenePanoramaUrl;
                 }
-            };
-            probe.src = currentScenePanoramaUrl;
+
+                if (isPartialPano) {
+                    const vaov = 70;
+                    const haov = Math.min(355, Math.round(ratio * vaov));
+                    const halfSpan = Math.max(25, Math.round(haov / 2) - 20);
+                    sc._panoParams = {
+                        haov,
+                        vaov,
+                        vOffset: 0,
+                        minYaw: -halfSpan,
+                        maxYaw: halfSpan,
+                        minPitch: -26,
+                        maxPitch: 26,
+                        hfov: 70
+                    };
+                    sc._panoHotSpots = (sc.hotSpots || []).map(hs => {
+                        if (hs.yaw !== undefined && Math.abs(hs.yaw) >= 120) {
+                            return { ...hs, yaw: -Math.max(15, halfSpan - 8), pitch: -5 };
+                        }
+                        return hs;
+                    });
+                }
+                sc._probed = true;
+            }
+
+            if (myToken !== floorLoadToken) return;
+
+            currentSceneSupports360 = !!sc._supportsPano;
+            if (scroller && sc._ratio > 2.05) {
+                scroller.classList.add('pano-wide');
+                requestAnimationFrame(() => {
+                    scroller.scrollLeft = Math.max(0, (scroller.scrollWidth - scroller.clientWidth) / 2);
+                });
+            }
+
+            if (sc._supportsPano) {
+                // Show container FIRST so Pannellum always initializes with real non-zero viewport dimensions
+                const panoElem = document.getElementById('streetview-panorama');
+                const flatElem = document.getElementById('streetview-flat-container');
+                flatElem.style.display = 'none';
+                panoElem.style.display = 'block';
+                isFlatMode = false;
+                document.getElementById('btn-toggle-viewmode').disabled = false;
+                document.getElementById('btn-toggle-viewmode').innerText = '🖼️ Walk Photo';
+                mountPannellumAtScene(sceneId);
+            } else {
+                if (svViewer) {
+                    try { svViewer.destroy(); } catch (e) {}
+                    svViewer = null;
+                }
+                setFlatMode(true);
+            }
         }
 
         // Enable click-and-drag horizontal panning on wide phone panoramas
@@ -2156,19 +2504,9 @@
             if (!floor || !floor.scenes) return;
 
             const defaultScene = (sceneId && floor.scenes[sceneId]) ? sceneId : (floor.default_scene || Object.keys(floor.scenes)[0]);
-
-            // Prepare cache-busted scenes copy so newly uploaded photos immediately update
             const timestamp = Date.now();
-            const freshScenes = {};
-            for (const [sKey, sVal] of Object.entries(floor.scenes)) {
-                const fullPano = formatImageUrl(sVal.panorama);
-                freshScenes[sKey] = {
-                    ...sVal,
-                    panorama: fullPano.includes('?') ? fullPano : `${fullPano}?v=${timestamp}`
-                };
-            }
-            currentFloorScenes = freshScenes;
 
+            revokeActiveBlobUrls();
             if (svViewer) {
                 try { svViewer.destroy(); } catch (e) {}
                 svViewer = null;
@@ -2178,27 +2516,17 @@
                 radarYawInterval = null;
             }
 
-            // Configure Pannellum with scenes and hotspot navigation
-            svViewer = pannellum.viewer('streetview-panorama', {
-                default: {
-                    firstScene: defaultScene,
-                    sceneFadeDuration: 700,
-                    autoLoad: true,
-                    compass: false,
-                    showControls: true
-                },
-                scenes: freshScenes
-            });
-
-            svViewer.on('scenechange', function(newSceneId) {
-                if (currentSceneId && newSceneId !== currentSceneId) {
-                    const top = walkHistoryStack[walkHistoryStack.length - 1];
-                    if (!top || top.sceneId !== currentSceneId) {
-                        walkHistoryStack.push({ floorIdx: currentActiveFloorIndex, sceneId: currentSceneId });
-                    }
-                }
-                applyActiveSceneState(newSceneId);
-            });
+            const freshScenes = {};
+            for (const [sKey, sVal] of Object.entries(floor.scenes)) {
+                const fullPano = formatImageUrl(sVal.panorama);
+                const rawUrl = fullPano.includes('?') ? fullPano : `${fullPano}?v=${timestamp}`;
+                freshScenes[sKey] = {
+                    ...sVal,
+                    panorama: rawUrl,
+                    _rawPanorama: rawUrl
+                };
+            }
+            currentFloorScenes = freshScenes;
 
             applyActiveSceneState(defaultScene);
 
@@ -2257,7 +2585,9 @@
 
         function exitStreetView() {
             document.getElementById('gmaps-streetview-wrapper').style.display = 'none';
+            floorLoadToken++;
             walkHistoryStack = [];
+            revokeActiveBlobUrls();
             if (radarYawInterval) {
                 clearInterval(radarYawInterval);
                 radarYawInterval = null;
@@ -2878,6 +3208,14 @@
                     isAiSending = false;
                 });
         }
+
+        document.addEventListener('click', (e) => {
+            const wrap = document.querySelector('.campus-search-wrap');
+            const box = document.getElementById('campus-search-results');
+            if (wrap && box && !wrap.contains(e.target)) {
+                box.style.display = 'none';
+            }
+        });
 
         document.addEventListener('keydown', (e) => {
             const svOpen = document.getElementById('gmaps-streetview-wrapper').style.display === 'block';

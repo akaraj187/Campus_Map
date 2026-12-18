@@ -191,7 +191,9 @@ class AgentNavigator:
                     if any(term in rm_name.lower() for term in expanded_terms):
                         room_matches.append({
                             "floor": flr.get("level"),
+                            "floor_index": b.get("floors", []).index(flr),
                             "room": rm_name,
+                            "category": rm.get("category", "room"),
                             "status": rm.get("status"),
                             "capacity": rm.get("capacity"),
                             "scene_id": rm.get("sceneId", ""),
@@ -210,7 +212,7 @@ class AgentNavigator:
                     score += 6
                 elif term in searchable:
                     score += 4
-            score += len(room_matches) * 3
+            score += len(room_matches) * 6
             if not raw_q and only_available_rooms:
                 score += len(available_rooms)
 
@@ -756,6 +758,50 @@ class AgentNavigator:
             found.append(b)
         return found
 
+    def _find_matching_rooms(self, msg_lower):
+        """Find specific rooms, labs, or faculty cabins mentioned in a user query."""
+        stop_words = {
+            "where", "is", "the", "in", "on", "at", "to", "for", "of", "and", "or", "can",
+            "you", "show", "me", "take", "go", "find", "room", "lab", "laboratory", "building",
+            "floor", "cabin", "office", "please", "want", "see", "visit", "which", "how"
+        }
+        tokens = [t for t in re.split(r"[^a-z0-9]+", msg_lower) if len(t) >= 2 and t not in stop_words]
+        if not tokens:
+            return []
+
+        matches = []
+        for _key, b in self.buildings_db.items():
+            for f_idx, flr in enumerate(b.get("floors", [])):
+                for rm in flr.get("rooms", []):
+                    rm_name = (rm.get("name") or "").strip()
+                    rm_low = rm_name.lower()
+                    if not rm_low:
+                        continue
+                    if rm_low in msg_lower:
+                        score = 100 + len(rm_low)
+                    else:
+                        rm_tokens = set(re.split(r"[^a-z0-9]+", rm_low))
+                        overlap = sum(1 for t in tokens if t in rm_tokens or (len(t) >= 3 and t in rm_low))
+                        if overlap == 0:
+                            continue
+                        # Require at least 2 matching tokens unless a distinctive token (>=4 chars or digits) matched
+                        has_distinct = any((len(t) >= 4 or any(ch.isdigit() for ch in t)) and t in rm_low for t in tokens)
+                        if overlap < 2 and not has_distinct:
+                            continue
+                        score = overlap * 10
+                    matches.append({
+                        "score": score,
+                        "building": b,
+                        "building_name": b.get("name"),
+                        "floor_index": f_idx,
+                        "floor_level": flr.get("level"),
+                        "room_name": rm_name,
+                        "category": rm.get("category", "room"),
+                        "scene_id": rm.get("sceneId", ""),
+                    })
+        matches.sort(key=lambda x: x["score"], reverse=True)
+        return matches
+
     def _run_local_grounded_agent(self, msg, user_location, current_building, ui_actions, quick_actions):
         msg_lower = msg.lower()
 
@@ -817,11 +863,20 @@ class AgentNavigator:
             ui_actions.append({"type": "open_building", "building_name": first_b["name"]})
             return "\n".join(lines)
 
-        # Case 4: Multi-stop / single-target navigation or tour (e.g., new admission student -> CSE + Food)
+        # Case 4: Multi-stop / single-target navigation or tour (e.g., new admission student -> CSE + Food, or specific room/cabin)
         targets = self._find_mentioned_buildings(msg_lower)
+        matched_rooms = self._find_matching_rooms(msg_lower)
         is_new_student = any(w in msg_lower for w in ["new", "admission", "fresher", "freshman", "tour", "visit"])
         wants_inside = any(w in msg_lower for w in ["inside", "street view", "360", "panorama", "enter"])
         wants_walk_start = any(w in msg_lower for w in ["start walk", "test walk", "simulate"])
+
+        # Add host buildings from specific room/cabin/lab matches
+        seen_target_ids = {b["id"] for b in targets if b}
+        for rm_m in matched_rooms[:3]:
+            b = rm_m["building"]
+            if b["id"] not in seen_target_ids:
+                targets.append(b)
+                seen_target_ids.add(b["id"])
 
         if not targets:
             res = self.search_campus_places(query=msg, limit=3)["results"]
@@ -862,10 +917,21 @@ class AgentNavigator:
         primary = targets[0]
         ui_actions.append({"type": "open_building", "building_name": primary["name"]})
 
+        for rm_m in matched_rooms[:2]:
+            quick_actions.append({
+                "label": f"🚶 View {rm_m['floor_level']}: {rm_m['room_name']}",
+                "action": {
+                    "type": "launch_streetview",
+                    "building_name": rm_m["building_name"],
+                    "floor_index": rm_m["floor_index"],
+                    "scene_id": rm_m["scene_id"],
+                },
+            })
+
         for b in targets[:3]:
             if b.get("floors"):
                 quick_actions.append({
-                    "label": f"🚶 Inside {b['name']} (360°)",
+                    "label": f"🚶 Inside {b['name']} (Walk View)",
                     "action": {
                         "type": "launch_streetview",
                         "building_name": b["name"],
@@ -875,16 +941,17 @@ class AgentNavigator:
                 })
 
         if wants_inside and primary.get("floors"):
+            top_rm = matched_rooms[0] if matched_rooms else None
             ui_actions.append({
                 "type": "launch_streetview",
-                "building_name": primary["name"],
-                "floor_index": 0,
-                "scene_id": primary["floors"][0].get("default_scene", ""),
+                "building_name": top_rm["building_name"] if top_rm else primary["name"],
+                "floor_index": top_rm["floor_index"] if top_rm else 0,
+                "scene_id": top_rm["scene_id"] if top_rm else primary["floors"][0].get("default_scene", ""),
             })
         if wants_walk_start and route_res and route_res.get("status") == "success":
             ui_actions.append({"type": "start_test_walk"})
 
-        summary = self._compose_tour_summary(targets, route_res, origin_label, is_new_student=is_new_student)
+        summary = self._compose_tour_summary(targets, route_res, origin_label, is_new_student=is_new_student, matched_rooms=matched_rooms)
         if unroutable_targets:
             names = ", ".join(b["name"] for b in unroutable_targets)
             summary += (
@@ -893,8 +960,16 @@ class AgentNavigator:
             )
         return summary
 
-    def _compose_tour_summary(self, targets, route_res, origin_label, is_new_student=False):
+    def _compose_tour_summary(self, targets, route_res, origin_label, is_new_student=False, matched_rooms=None):
         lines = []
+        if matched_rooms:
+            top = matched_rooms[0]
+            lines.append(
+                f"📍 **{top['room_name']}** is located in **{top['building_name']}** on the **{top['floor_level']}**."
+            )
+            if len(matched_rooms) > 1:
+                others = ", ".join(f"{r['room_name']} ({r['floor_level']})" for r in matched_rooms[1:4])
+                lines.append(f"• Related spaces found: {others}")
         if is_new_student:
             lines.append(f"Welcome to **KLE Tech**! Starting from **{origin_label}**, here is your guided campus walk:")
         elif route_res and route_res.get("status") == "success":
@@ -915,12 +990,15 @@ class AgentNavigator:
             if b.get("hours"):
                 details.append(f"Hours: {b['hours']}")
 
+            total_rooms = sum(len(flr.get("rooms", [])) for flr in b.get("floors", []))
             avail_cnt = sum(
                 1 for flr in b.get("floors", []) for rm in flr.get("rooms", [])
-                if rm.get("status", "").lower() == "available"
+                if (rm.get("status") or "").lower() == "available"
             )
             if avail_cnt:
-                details.append(f"{avail_cnt} rooms currently marked Available across {len(b.get('floors', []))} floor(s)")
+                details.append(f"{avail_cnt} rooms marked Available across {len(b.get('floors', []))} floor(s)")
+            elif total_rooms:
+                details.append(f"{total_rooms} rooms/labs mapped across {len(b.get('floors', []))} floor(s)")
 
             prefix = f"{idx}. **{b['name']}**" if len(targets) > 1 else f"**{b['name']}**"
             lines.append(f"{prefix} — " + " • ".join(details) if details else prefix)

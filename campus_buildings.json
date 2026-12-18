@@ -848,18 +848,27 @@
     "name": "Department of Biotechnology",
     "aliases": [
       "department of biotechnology",
-      "biotech"
+      "biotech",
+      "biotechnology",
+      "biotechnology department",
+      "school of advanced sciences",
+      "kletech auditorium"
     ],
     "type": "academic",
     "height": 12,
-    "dept": "Biotech & Chemical Eng",
+    "dept": "School of Advanced Sciences \u2022 Biotechnology",
     "students": 450,
     "faculty": 30,
     "hod": "Dr. Asha Mirji / Dr. Prakash Naik",
     "labs": [
-      "Bioprocess Lab",
+      "Cell and Molecular Biology Lab",
+      "Bioprocess Engg Lab",
+      "Biochemistry Lab",
       "Unit Operations Lab",
-      "Molecular Biology Lab"
+      "Process Control and Instrumentation Lab",
+      "Bioinformatics Lab",
+      "Microbiology Lab",
+      "Applied Physics Laboratory - 1"
     ],
     "floors": [
       {
@@ -940,22 +949,84 @@
         },
         "rooms": [
           {
-            "name": "Bioprocess & Fermentation Lab",
-            "capacity": 40,
-            "status": "Available",
+            "name": "KLETech Auditorium",
+            "category": "auditorium",
             "sceneId": "main_corridor"
           },
           {
-            "name": "Molecular Biology Lab",
-            "capacity": 35,
-            "status": "In Session",
+            "name": "HOD Biotechnology",
+            "category": "office",
             "sceneId": "main_corridor"
           },
           {
-            "name": "Bioinformatics Studio",
-            "capacity": 30,
-            "status": "Available",
+            "name": "Department Office",
+            "category": "office",
             "sceneId": "main_corridor"
+          },
+          {
+            "name": "Department Library",
+            "category": "library",
+            "sceneId": "main_corridor"
+          },
+          {
+            "name": "Faculty Room",
+            "category": "office",
+            "sceneId": "main_corridor"
+          },
+          {
+            "name": "Cell and Molecular Biology Lab",
+            "category": "lab",
+            "sceneId": "rooms_passage"
+          },
+          {
+            "name": "Bioprocess Engg Lab",
+            "category": "lab",
+            "sceneId": "rooms_passage"
+          },
+          {
+            "name": "Biochemistry Lab",
+            "category": "lab",
+            "sceneId": "rooms_passage"
+          },
+          {
+            "name": "Unit Operations Lab",
+            "category": "lab",
+            "sceneId": "rooms_passage"
+          },
+          {
+            "name": "Process Control and Instrumentation Lab",
+            "category": "lab",
+            "sceneId": "rooms_passage"
+          },
+          {
+            "name": "Bioinformatics Lab",
+            "category": "lab",
+            "sceneId": "rooms_passage"
+          },
+          {
+            "name": "Microbiology Lab",
+            "category": "lab",
+            "sceneId": "rooms_passage"
+          },
+          {
+            "name": "Research Lab",
+            "category": "research",
+            "sceneId": "rooms_passage"
+          },
+          {
+            "name": "BTC202 Classroom",
+            "category": "classroom",
+            "sceneId": "rooms_passage"
+          },
+          {
+            "name": "BTC201 Classroom",
+            "category": "classroom",
+            "sceneId": "rooms_passage"
+          },
+          {
+            "name": "Prajna Bioscience Pvt Ltd (Center for Material Science)",
+            "category": "research",
+            "sceneId": "rooms_passage"
           }
         ],
         "streetview": {
@@ -965,7 +1036,7 @@
         }
       },
       {
-        "level": "Level 1",
+        "level": "First Floor",
         "level_code": "1",
         "default_scene": "entrance",
         "scenes": {
@@ -978,15 +1049,48 @@
         },
         "rooms": [
           {
-            "name": "Plant Tissue Culture Lab",
-            "capacity": 30,
-            "status": "Available",
+            "name": "Director School of Advanced Sciences",
+            "category": "office",
             "sceneId": "entrance"
           },
           {
-            "name": "Analytical Instrumentation Facility",
-            "capacity": 25,
-            "status": "Available",
+            "name": "Dr PM Patil Cabin",
+            "category": "cabin",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Research Laboratory 1",
+            "category": "research",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Research Laboratory - 2",
+            "category": "research",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Research Scholars Room",
+            "category": "research",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Applied Physics Laboratory - 1",
+            "category": "lab",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Faculty Room",
+            "category": "office",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "Staff Room 1 and 2",
+            "category": "office",
+            "sceneId": "entrance"
+          },
+          {
+            "name": "StaffRoom 3",
+            "category": "office",
             "sceneId": "entrance"
           }
         ],
